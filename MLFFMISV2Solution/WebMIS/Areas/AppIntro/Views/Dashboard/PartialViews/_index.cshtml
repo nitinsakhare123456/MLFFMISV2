@@ -1,0 +1,480 @@
+﻿@using DataAndModels.AppData
+@using DataAndModels.DataModels.Dashboard.VM
+@using System.Data
+@model DashboardVM
+@{
+    var from_dt = Model.FromDateFilter.ToString("dd-MMM-yyyy");
+    var to_dt = Model.ToDateFilter.ToString("dd-MMM-yyyy");
+}
+<form id="form1" asp-area="AppIntro" asp-controller="Dashboard" asp-action="Index" method="post" class="mb-4">
+    <input type="hidden" asp-for="IsPostBack" value="true" />
+
+    <!-- Date Filter Section -->
+    <div class="card mb-4 shadow-sm border-0 rounded-4">
+        <div class="card-body bg-light rounded-4">
+            <div class="row align-items-center">
+
+                <!-- From Date -->
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">From Date</label>
+                    <input type="text" asp-for="FromDateFilter" value="@from_dt" class="form-control rounded-3 flatpickr" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">To Date</label>
+                    <input type="text" asp-for="ToDateFilter" value="@to_dt" class="form-control rounded-3 flatpickr" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold">Direction</label>
+                    <select asp-for="GantryDirFilter" asp-items="@Model.GantryDirDropDown" class="form-select rounded-3">
+                        <option value="">Both Direction</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold">Type</label>
+                    <select asp-for="GantryTypeFilter" asp-items="@Model.GantryTypeDropDown" class="form-select rounded-3">
+                        <option value="">Both Types</option>
+                    </select>
+                </div>
+
+                <!-- Button -->
+                <div class="col-md-2 text-end">
+                    <label class="form-label d-block">&nbsp;</label>
+                    <button type="button" class="btn btn-primary w-100 rounded-3 shadow-sm" id="btn_show">
+                        Show
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="row">
+    <div class="col-xl-3 col-md-6">
+        <!-- card -->
+        <div class="card card-h-100">
+            <!-- card body -->
+            <div class="card-body bg-success rounded-5">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <span class="mb-3 lh-1 d-block text-truncate text-white">INCEPTION</span>
+                        <h4 class="mb-3">
+                            @{
+                                DataRow dr_Tbl1 = Model.SummaryDS.Tables[0].Rows[0];
+                            }
+                            <table width="100%" cellpadding="2">
+                                <tr>
+                                    <td style="width:30%;">RFID</td>
+                                    <td style="text-align:right;"><span class="counter-value" data-target="@dr_Tbl1["incp_rfid_cnt"].ToString()">@dr_Tbl1["incp_rfid_cnt"].ToString()</span></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td>ANPR</td>
+                                    <td style="text-align:right;"><span class="counter-value" data-target="@dr_Tbl1["incp_anpr_cnt"].ToString()">@dr_Tbl1["incp_anpr_cnt"].ToString()</span></td>
+                                </tr>
+                            </table>
+                        </h4>
+                    </div>
+                </div>
+                <br />
+                <div class="text-nowrap">
+                    <span class="badge bg-dark text-light">@dr_Tbl1["time"].ToString()</span>
+                </div>
+            </div><!-- end card body -->
+        </div><!-- end card -->
+    </div><!-- end col -->
+
+    <div class="col-xl-3 col-md-6">
+        <!-- card -->
+        <div class="card card-h-100">
+            <!-- card body -->
+            <div class="card-body bg-warning rounded-5">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <span class="text-white mb-3 lh-1 d-block text-truncate">POST-INCEPTION</span>
+                        <h4 class="mb-3">
+                            <table width="100%" cellpadding="2">
+                                <tr>
+                                    <td style="width:30%;">RFID</td>
+                                    <td style="text-align:right;"><span class="counter-value" data-target="@dr_Tbl1["postincp_rfid_cnt"].ToString()">@dr_Tbl1["postincp_rfid_cnt"].ToString()</span></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td>ANPR</td>
+                                    <td style="text-align:right;"><span class="counter-value" data-target="@dr_Tbl1["postincp_anpr_cnt"].ToString()">@dr_Tbl1["postincp_anpr_cnt"].ToString()</span></td>
+                                </tr>
+                            </table>
+                        </h4>
+                    </div>
+                </div>
+                <br />
+                <div class="text-nowrap">
+                    <span class="badge bg-dark text-light">@dr_Tbl1["time"].ToString()</span>
+                </div>
+            </div><!-- end card body -->
+        </div><!-- end card -->
+    </div><!-- end col-->
+
+    <div class="col-xl-3 col-md-6">
+        <!-- card -->
+        <div class="card card-h-100">
+            <!-- card body -->
+            <div class="card-body bg-info rounded-5">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <span class="text-white mb-3 lh-1 d-block text-truncate">SENT TO BANK</span>
+                        <h4 class="mb-2">
+                            <table width="100%" cellpadding="2">
+                                <tr>
+                                    <td colspan="2"><span class="counter-value" data-target="@dr_Tbl1["pair_cnt"].ToString()">@dr_Tbl1["pair_cnt"].ToString()</span></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <h6 class="mt-2">
+                                            <table width="100%" cellpadding="1">
+                                                <tr>
+                                                    <td style="width:65%;">RFID+ANPR</td>
+                                                    <td><span class="counter-value" data-target="@dr_Tbl1["pair_both"].ToString()">@dr_Tbl1["pair_both"].ToString()</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2">&nbsp;</td>
+                                                </tr>
+                                                @* <tr>
+                                                <td>RFID</td>
+                                                <td><span class="counter-value" data-target="@pair_rfid">0</span></td>
+                                                </tr> *@
+                                                <tr>
+                                                    <td>ANPR</td>
+                                                    <td><span class="counter-value" data-target="@dr_Tbl1["pair_anpr"].ToString()">@dr_Tbl1["pair_anpr"].ToString()</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2">&nbsp;</td>
+                                                </tr>
+                                            </table>
+                                        </h6>
+                                    </td>
+                                </tr>
+                            </table>
+                        </h4>
+                    </div>
+                </div>
+                <div class="text-nowrap">
+                    <span class="badge bg-dark text-light">@dr_Tbl1["time"].ToString()</span>
+                </div>
+            </div><!-- end card body -->
+        </div><!-- end card -->
+    </div><!-- end col -->
+
+    <div class="col-xl-3 col-md-6">
+        <!-- card -->
+        <div class="card card-h-100">
+            <!-- card body -->
+            <div class="card-body bg-danger rounded-5">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <span class="text-white mb-3 lh-1 d-block text-truncate">SENT FOR E-NOTICE</span>
+                        <h4 class="mb-2">
+                            <span class="counter-value" data-target="@dr_Tbl1["enotice"].ToString()">@dr_Tbl1["enotice"].ToString()</span>
+                            <h6 class="mt-0">
+                                <table width="100%" cellpadding="1">
+                                    <tr>
+                                        <td style="width:75%;">Registered</td>
+                                        <td><span class="counter-value" data-target="@dr_Tbl1["enotice_reg"].ToString()">@dr_Tbl1["enotice_reg"].ToString()</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>UnRegistered</td>
+                                        <td><span class="counter-value" data-target="@dr_Tbl1["enotice_unreg"].ToString()">@dr_Tbl1["enotice_unreg"].ToString()</span></td>
+                                    </tr>
+                                </table>
+                            </h6>
+                        </h4>
+
+                        <span class="text-white mb-1 lh-1 d-block text-truncate">ANPR AUDIT</span>
+                        <h4 class="mb-1">
+                            <span class="counter-value hide1" data-target="@dr_Tbl1["anpr_audit"].ToString()">@dr_Tbl1["anpr_audit"].ToString()</span>
+                        </h4>
+                    </div>
+                </div>
+                <div class="text-nowrap mt-0">
+                    <span class="badge bg-dark text-light">@dr_Tbl1["time"].ToString()</span>
+                </div>
+            </div><!-- end card body -->
+        </div><!-- end card -->
+    </div><!-- end col -->
+</div><!-- end row-->
+
+
+<div class="row">
+    <div class="col-xl-3 col-md-6 ">
+        <!-- card -->
+        <div class="card card-h-100">
+            <!-- card body -->
+            <div class="card-body bg-info rounded-5">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <span class="mb-3 lh-1 d-block text-truncate text-white">PLAZA TRAFFIC</span>
+                        <h4 class="mb-3">
+                            @{
+                                int tot_mp = 0;
+                                foreach (DataRow dataRow in Model.SummaryDS.Tables[4].Rows)
+                                {
+                                    tot_mp += int.Parse(dataRow["traffic"].ToString());
+                                }
+                            }
+                            <span class="counter-value" data-target="@tot_mp">@tot_mp</span>
+                        </h4>
+                        <h6 class="mb-1">
+                            <table width="100%" cellpadding="2">
+                                @foreach (DataRow dataRow in Model.SummaryDS.Tables[4].Rows)
+                                {
+                                    <tr>
+                                        <td style="width:55%;">@dataRow["mop_nm"].ToString()</td>
+                                        <td style="text-align:right;"><span class="counter-value" data-target="@dataRow["traffic"].ToString()">@dataRow["traffic"].ToString()</span></td>
+                                    </tr>
+                                }
+                            </table>
+                        </h6>
+                    </div>
+                </div>
+                <br />
+                <div class="text-nowrap">
+                    <span class="badge bg-dark text-light">@dr_Tbl1["time"].ToString()</span>
+                </div>
+            </div><!-- end card body -->
+        </div><!-- end card -->
+    </div><!-- end col -->
+
+
+    <div class="col-xl-3 col-md-6">
+        <!-- card -->
+        <div class="card card-h-100">
+            <!-- card body -->
+            <div class="card-body bg-danger rounded-5">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <span class="text-white mb-3 lh-1 d-block text-truncate">TRAFFIC WITH SENSORS</span>
+                        <h4 class="mb-3">
+                            <table width="100%" cellpadding="2">
+                                <tr>
+                                    <td style="width:30%;">LiDAR</td>
+                                    <td style="text-align:right;"><span class="counter-value" data-target="@dr_Tbl1["lidar"].ToString()">@dr_Tbl1["lidar"].ToString()</span></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td>RADAR</td>
+                                    <td style="text-align:right;"><span class="counter-value" data-target="@dr_Tbl1["radar"].ToString()">@dr_Tbl1["radar"].ToString()</span></td>
+                                </tr>
+                            </table>
+                        </h4>
+                    </div>
+                </div>
+                <br />
+                <div class="text-nowrap">
+                    <span class="badge bg-dark text-light">@dr_Tbl1["time"].ToString()</span>
+                </div>
+            </div><!-- end card body -->
+        </div><!-- end card -->
+    </div><!-- end col-->
+
+    <div class="col-xl-6 col-md-6">
+        <!-- card -->
+        <div class="card">
+            <!-- card body -->
+            <div class="card-body">
+                <div class="d-flex flex-wrap align-items-center">
+                    <h5 class="card-title me-2">TXN LIVE STATUS</h5>
+                </div>
+
+                <div class="row align-items-center">
+                    <div class="col-sm align-self-center">
+                        <div class="mt-0 mt-sm-0">
+                            <p>
+                                <table width="100%" cellpadding="3" style="text-align:center;border: 1px solid gray; border-collapse: collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th colspan="2" style="border: 1px solid gray;"><b>Lane-1</b></th>
+                                            <th colspan="2" style="border: 1px solid gray;"><b>Lane-2</b></th>
+                                            <th colspan="2" style="border: 1px solid gray;"><b>Lane-3</b></th>
+                                            <th colspan="2" style="border: 1px solid gray;"><b>Lane-4</b></th>
+                                            <th colspan="2" style="border: 1px solid gray;"><b>Lane-5</b></th>
+                                        </tr>
+                                        <tr>
+                                            <th></th>
+                                            <th style="border: 1px solid gray;font-size:10px;">RFID</th>
+                                            <th style="border: 1px solid gray;font-size:10px;">ANPR</th>
+                                            <th style="border: 1px solid gray;font-size:10px;">RFID</th>
+                                            <th style="border: 1px solid gray;font-size:10px;">ANPR</th>
+                                            <th style="border: 1px solid gray;font-size:10px;">RFID</th>
+                                            <th style="border: 1px solid gray;font-size:10px;">ANPR</th>
+                                            <th style="border: 1px solid gray;font-size:10px;">RFID</th>
+                                            <th style="border: 1px solid gray;font-size:10px;">ANPR</th>
+                                            <th style="border: 1px solid gray;font-size:10px;">RFID</th>
+                                            <th style="border: 1px solid gray;font-size:10px;">ANPR</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+
+                                        }
+                                        @for (int i = 0; i < 18; i++)
+                                        {
+                                            string GantryName = Model.SummaryDS.Tables[1].Rows[i]["gantry"].ToString();
+                                            DataRow[] drs = Model.SummaryDS.Tables[1].Select("gantry='" + GantryName + "'");
+                                            <tr>
+                                                <td style="border: 1px solid gray;"><b>@GantryName</b></td>
+                                                @foreach (DataRow row in drs)
+                                                {
+                                                    string rfid = "-";
+                                                    if (row["rfid"].ToString() == "1" || row["rfid"].ToString().ToLower() == "true")
+                                                    {
+                                                        rfid = "<img src='" + Url.Content("~/assets/images/rfid_online.png") + "'/>";
+                                                    }
+                                                    else if (row["rfid"].ToString() == "0" || row["rfid"].ToString().ToLower() == "false")
+                                                    {
+                                                        rfid = "<img src='" + Url.Content("~/assets/images/rfid_offline.png") + "'/>";
+                                                    }
+
+                                                    string anpr = "-";
+                                                    if (row["anpr"].ToString() == "1" || row["anpr"].ToString().ToLower() == "true")
+                                                    {
+                                                        anpr = "<img src='" + Url.Content("~/assets/images/cam_online.png") + "'/>";
+                                                    }
+                                                    else if (row["anpr"].ToString() == "0" || row["anpr"].ToString().ToLower() == "false")
+                                                    {
+                                                        anpr = "<img src='" + Url.Content("~/assets/images/cam_offline.png") + "'/>";
+                                                    }
+                                                    <td style="border: 1px solid gray;">@Html.Raw(rfid)</td>
+                                                    <td style="border: 1px solid gray;">@Html.Raw(anpr)</td>
+                                                    i++;
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                @* <div id="wallet-balance" data-colors='["#777aca", "#5156be", "#a8aada"]' class="apex-charts"></div> *@
+            </div>
+        </div>
+        <!-- end card -->
+    </div>
+    <!-- end col -->
+</div><!-- end row-->
+
+
+<div class="row mt-2">
+    <div class="col-xl-6">
+        <div class="card">
+            <div class="card-header align-items-center d-flex">
+                <h4 class="card-title mb-0 flex-grow-1">RFID - LATEST TRANSACTIONS</h4>
+            </div><!-- end card header -->
+
+            <div class="card-body px-0">
+                <div class="tab-content">
+                    <div class="tab-pane active" id="transactions-all-tab" role="tabpanel">
+                        <div class="table-responsive px-3" data-simplebar style="max-height: 352px;">
+                            <table class="table align-middle table-nowrap table-borderless">
+                                <tbody>
+                                    @{
+                                        if (Model.SummaryDS.Tables[2].Rows.Count > 0)
+                                        {
+                                            foreach (DataRow row in Model.SummaryDS.Tables[2].Rows)
+                                            {
+                                                <tr>
+                                                    <td style="width: 50px;">
+                                                        <div class="font-size-22 text-success">
+                                                            <i class="bx bx-down-arrow-circle d-block"></i>
+                                                        </div>
+                                                    </td>
+
+                                                    <td>
+                                                        <div>
+                                                            <h5 class="font-size-14 mb-1">@row["txn_dt"].ToString()</h5>
+                                                            <p class="text-muted mb-0 font-size-10">@row["tag_id"].ToString()</p>
+                                                        </div>
+                                                    </td>
+
+                                                    <td>
+                                                        <div class="text-end">
+                                                            <h5 class="font-size-14 mb-0">@row["gantry_nm"].ToString()</h5>
+                                                            <p class="text-muted mb-0 font-size-12">@row["lane_nm"].ToString()</p>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- end tab pane -->
+                </div>
+                <!-- end tab content -->
+            </div>
+            <!-- end card body -->
+        </div>
+        <!-- end card -->
+    </div>
+    <!-- end col -->
+
+    <div class="col-xl-6">
+        <div class="card">
+            <div class="card-header align-items-center d-flex">
+                <h4 class="card-title mb-0 flex-grow-1">ANPR - LATEST TRANSACTIONS</h4>
+            </div><!-- end card header -->
+
+            <div class="card-body px-0">
+                <div class="px-3" data-simplebar style="max-height: 352px;">
+                    <ul class="list-unstyled activity-wid mb-0">
+                        @{
+                            if (Model.SummaryDS.Tables[3].Rows.Count > 0)
+                            {
+                                int i = 0;
+                                string css = "bg-warning-subtle";
+                                foreach (DataRow row in Model.SummaryDS.Tables[3].Rows)
+                                {
+                                    if (i != 0) { css = "bg-primary-subtle"; }
+                                    else { css = "bg-warning-subtle"; }
+                                    i = 1 - i;
+                                    <li class="activity-list activity-border">
+                                        <div class="activity-icon avatar-md">
+                                            <span class="avatar-title @css text-warning rounded-circle">
+                                                <i class="mdi mdi-ethereum font-size-24"></i>
+                                            </span>
+                                        </div>
+                                        <div class="timeline-list-item">
+                                            <div class="d-flex">
+                                                <div class="flex-grow-1 overflow-hidden me-4">
+                                                    <h5 class="font-size-14 mb-1">@row["txn_dt"].ToString()</h5>
+                                                    <p class="text-muted font-size-13">@row["veh_no"].ToString()</p>
+                                                </div>
+                                                <div class="flex-shrink-0 text-end me-3">
+                                                    <h6 class="mb-1">@row["gantry_nm"].ToString()</h6>
+                                                    <div class="font-size-13">@row["lane_nm"].ToString()</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                }
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+            <!-- end card body -->
+        </div>
+        <!-- end card -->
+    </div>
+    <!-- end col -->
+</div> <!-- end row-->

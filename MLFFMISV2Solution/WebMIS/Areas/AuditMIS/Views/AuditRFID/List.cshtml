@@ -1,0 +1,170 @@
+﻿@{
+    ViewBag.PageTitle = "Audit-> Pair RFID -> Missing ANPR";
+    if (ViewBag.Info_UserType == "Admin")
+        Layout = "_Layout";
+    else if (ViewBag.Info_UserType == "Auditor")
+        Layout = "_LayoutAuditor";
+}
+
+<div class="row app_form" id="div_form1">
+    <div class="col-md-12">
+        <div class="card-body mt-0 pt-0" id="form1_data">
+            <partial name="PartialViews/_List" />
+        </div>
+    </div>
+</div>
+
+<div class="row app_form hide" id="div_form2">
+    <div class="col-md-12">
+        <div class="card-header">
+            <a href="javascript:void(0);" class="btn btn-sm btn-secondary float-end close-form">X</a>
+            <h5 class="text-light pt-1"> RFID Details</h5>
+        </div>
+        <div class="card-body mt-0 pt-0" id="form2_data">
+        </div>
+    </div>
+</div>
+
+@section PageJS {
+
+    <script>
+
+        $(document).ready(function () {
+
+            var div_form1 = $('#div_form1');
+            var div_form2 = $('#div_form2');
+
+            $('.app_form').on('click', '.close-form', function () {
+                div_form1.showForm();
+            });
+
+
+            div_form1.on('click', '#btn_show', function () {
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditRFID/List",
+                    method: "GET",
+                    data: $('#form1').serialize(),
+                    displayID: "form1_data",
+                    callback: function () {
+
+                    }
+                });
+            });
+
+            div_form1.on('click', '.lnk_view', function () {
+                var enc_id = $(this).attr('data-enc-id');
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditRFID/ViewRecord",
+                    method: "GET",
+                    data: $('#form1').serialize() + '&PostInceptionId=' + enc_id,
+                    displayID: "form2_data",
+                    showForm: div_form2,
+                    callback: function () { }
+                });
+
+            });
+
+            div_form2.on('click', '#btn_update', function () {
+                var form2 = $('#form2');
+                var valData = "&AnprData.FrontCamImg=" + $('#AnprData_FrontCamImg').val();
+                valData += "&AnprData.BackCamImg=" + $('#AnprData_BackCamImg').val();
+
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditRFID/Update",
+                    method: "POST",
+                    data: form2.serialize() + valData,
+                    displayID: "form1_data",
+                    errDisplayID: "form2_data",
+                    showForm: div_form1,
+                    successMsg: "Data paired successfully",
+                    callback: function () { }
+                });
+            });
+
+            div_form2.on('change', '#front_cam_url', function () {
+                uploadFrontImg('front_cam_url', 'AnprData_FrontCamImg');
+            });
+            div_form2.on('change', '#back_cam_url', function () {
+                uploadBackImg('back_cam_url', 'AnprData_BackCamImg');
+            });
+            
+
+            function uploadFrontImg(inputId, ctrlId) {
+
+                $('#' + ctrlId).val('');
+                var input = document.getElementById(inputId);
+                var files = input.files;
+                var formData = new FormData();
+
+                var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                for (var i = 0; i != files.length; i++) {
+                    formData.append("front_cam_url", files[i]);
+                    if (files[i].size > (5 * 1024 * 1024)) {
+                        alert("File size too big.!!!\n\nMax allowed size is 150 KB");
+                        files[i].value = '';
+                        $('#' + ctrlId).val('');
+                        $('#' + inputId).val('');
+                        return;
+                    }
+                    if (!allowedExtensions.exec(files[i].name)) {
+                        alert('Invalid file type');
+                        files[i].value = '';
+                        $('#' + ctrlId).val('');
+                        $('#' + inputId).val('');
+                        return;
+                    }
+                }
+
+                $.ajax({
+                    url: "/AuditMIS/AuditRFID/UploadFrontImg",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    type: "POST",
+                    success: function (data) {
+                        if (data == '') { alert('Failed to upload.'); }
+                        else $('#' + ctrlId).val(data);
+                    }
+                });
+            }
+            function uploadBackImg(inputId, ctrlId) {
+                $('#' + ctrlId).val('');
+                var input = document.getElementById(inputId);
+                var files = input.files;
+                var formData = new FormData();
+
+                var allowedExtensions = /(\.jpg|\.jpeg|\.png)$/i;
+                for (var i = 0; i != files.length; i++) {
+                    formData.append("back_cam_url", files[i]);
+                    if (files[i].size > (5 * 1024 * 1024)) {
+                        alert("File size too big.!!!\n\nMax allowed size is 1 MB");
+                        files[i].value = '';
+                        $('#' + ctrlId).val('');
+                        $('#' + inputId).val('');
+                        return;
+                    }
+                    if (!allowedExtensions.exec(files[i].name)) {
+                        alert('Invalid file type');
+                        files[i].value = '';
+                        $('#' + ctrlId).val('');
+                        $('#' + inputId).val('');
+                        return;
+                    }
+                }
+
+                $.ajax({
+                    url: "/AuditMIS/AuditRFID/UploadBackImg",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    type: "POST",
+                    success: function (data) {
+                        if (data == '') { alert('Failed to upload.'); }
+                        else $('#' + ctrlId).val(data);
+                    }
+                });
+            }
+        });
+
+    </script>
+}

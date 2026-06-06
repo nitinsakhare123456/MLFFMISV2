@@ -1,0 +1,123 @@
+﻿@using System.Data
+@model BankReportsVM
+
+<form id="form1" class="mb-4">
+
+    <input type="hidden" asp-for="IsPostBack" value="true" />
+    <input type="hidden" asp-for="UserKey" value="@Model.UserKey" />
+
+    @{
+        // var from_dt = Model.FromDateFilter.ToString("dd-MMM-yyyy HH:mm");
+        // var to_dt = Model.ToDateFilter.ToString("dd-MMM-yyyy HH:mm");
+    }
+
+    <!-- ================= FILTER SECTION ================= -->
+    <div class="row mb-4 p-4 rounded border bg-light">
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">Month</label>
+            <select asp-for="MonthFilter" class="form-select">
+                <option value="">Select Month</option>
+                <option value="Jan">Jan</option>
+                <option value="Feb">Feb</option>
+                <option value="Mar">Mar</option>
+                <option value="Apr">Apr</option>
+                <option value="May">May</option>
+                <option value="Jun" selected="selected">Jun</option>
+                <option value="Jul">Jul</option>
+                <option value="Aug">Aug</option>
+                <option value="Sep">Sep</option>
+                <option value="Oct">Oct</option>
+                <option value="Nov">Nov</option>
+                <option value="Dec">Dec</option>
+            </select>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">Year</label>
+            <select asp-for="YearFilter" class="form-select">
+                <option value="">Select Year</option>
+                <option value="2026" selected="selected">2026</option>
+                <option value="2028">2027</option>
+            </select>
+        </div>
+@* 
+        <div class="col-md-2">
+            <label class="form-label fw-semibold">Direction</label>
+            <select asp-for="GantryDirFilter" asp-items="@Model.GantryDirDropDown" class="form-select rounded-3">
+                <option value="">Both Direction</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label fw-semibold">Type</label>
+            <select asp-for="GantryTypeFilter" asp-items="@Model.GantryTypeDropDown" class="form-select rounded-3">
+                <option value="">Both Types</option>
+            </select>
+        </div> *@
+
+        <div class="col-md-2 d-flex align-items-end mb-3">
+            <button id="btn_show"
+                    type="button"
+                    class="btn btn-primary w-100 rounded-3 fw-semibold shadow-sm">
+                🔍 Search
+            </button>
+        </div>
+    </div>
+    <!-- ================= FILTER SECTION END ================= -->
+</form>
+
+@if (Model.DataTable.IsNull())
+{
+    <p class="alert alert-secondary">No record found</p>
+}
+else if (Model.DataTable.Rows.Count == 0)
+{
+    <p class="alert alert-secondary">No record found</p>
+}
+else
+{
+    <table id="tbl_data" class="table table-responsive table-bordered table-hover table-sm align-content-center">
+        <thead>
+         
+            <tr>
+                <th class="text-center" style="width:50px !important;">#</th>
+                <th class="text-center" style="width:250px !important;">Day</th>
+                <th class="text-center" style="width:150px !important;">Total TRC Amount</th>
+                <th class="text-center" style="width:150px !important;">E-Notice Amount</th>
+                <th class="text-center" style="width:150px !important;">Total Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int i = 1;
+                double tot_trc_amount = 0, tot_enotice_amount = 0, tot_total_amount = 0;
+                var table = Model.DataTable;
+                foreach (DataRow row in table.Rows)
+                {
+                    <tr>
+                        <td class="text-center">@i</td>
+                        <td class="text-center">@row["day_nm"].ToString()</td>
+                        <td class="text-center">@row["trc_amount"].ToString()</td>
+                        <td class="text-center">@row["enotice_amount"].ToString()</td>
+                        <td class="text-center">@row["total_amount"].ToString()</td>
+                    </tr>
+                    tot_trc_amount += row["trc_amount"].ToDouble();
+                    tot_enotice_amount += row["enotice_amount"].ToDouble();
+                    tot_total_amount += row["total_amount"].ToDouble();
+                    i++;
+                }
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="2">Total :</th>
+                <th class="text-center">@tot_trc_amount</th>
+                <th class="text-center">@tot_enotice_amount</th>
+                <th class="text-center">@tot_total_amount</th>
+            </tr>
+        </tfoot>
+    </table>
+}
+
+
+

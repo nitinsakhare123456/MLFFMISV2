@@ -1,0 +1,456 @@
+﻿<div class="topnav">
+    <div class="container-fluid">
+        <nav class="navbar navbar-light navbar-expand-lg topnav-menu">
+
+            <div class="collapse navbar-collapse" id="topnav-menu-content">
+                <ul class="navbar-nav">
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" asp-area="AppIntro"
+                           asp-controller="Dashboard"
+                           asp-action="Index" id="topnav-dashboard" role="button">
+                            <i data-feather="home"></i><span data-key="t-dashboards">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" asp-area="Reports"
+                           asp-controller="Rcpt"
+                           asp-action="LivePostIncpANPRData" id="topnav-dashboard" role="button">
+                            <i data-feather="radio"></i><span data-key="t-dashboards">Live Monitoring</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>Inception</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+                            <div class="dropdown">
+                                <a asp-area="InceptionMIS"
+                                   asp-controller="ANPR"
+                                   asp-action="Summary"
+                                   class="dropdown-item">
+                                    ANPR Report
+                                </a>
+                                <a asp-area="InceptionMIS"
+                                   asp-controller="RFID"
+                                   asp-action="Summary"
+                                   class="dropdown-item">
+                                    RFID Report
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>MLFF MIS Reports</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+
+                            <!-- Inception MIS -->
+                            @* <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-inception"
+                                   role="button">
+                                    <span>Inception MIS</span>
+                                    <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-inception">
+                                    <a asp-area="InceptionMIS"
+                                       asp-controller="ANPR"
+                                       asp-action="Summary"
+                                       class="dropdown-item">
+                                        Inception ANPR Report
+                                    </a>
+                                    <a asp-area="InceptionMIS"
+                                       asp-controller="RFID"
+                                       asp-action="Summary"
+                                       class="dropdown-item">
+                                        Inception RFID Report
+                                    </a>
+                                </div>
+                            </div> *@
+
+                            <!-- Paired MIS -->
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-paired"
+                                   role="button">
+                                    <span>Paired MIS</span>
+                                    <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-paired">
+                                    <a asp-area="PairedMIS"
+                                       asp-controller="Paired"
+                                       asp-action="Summary"
+                                       class="dropdown-item">
+                                        Paired MIS Report
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Post Inception MIS -->
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-postinception"
+                                   role="button">
+                                    <span>Post Inception MIS</span>
+                                    <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-postinception">
+                                    <a asp-area="PostInceptionMIS"
+                                       asp-controller="PostInceptionANPR"
+                                       asp-action="Summary"
+                                       class="dropdown-item">
+                                        Post Inception ANPR
+                                    </a>
+                                    <a asp-area="PostInceptionMIS"
+                                       asp-controller="PostInceptionRFID"
+                                       asp-action="Summary"
+                                       class="dropdown-item">
+                                        Post Inception RFID
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Missing MIS -->
+                            @*   <div class="dropdown">
+                            <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-missing"
+                            role="button">
+                            <span>Post Inception Missing MIS</span>
+                            <div class="arrow-down"></div>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="topnav-missing">
+                            <a asp-area="PostIncpMissingMIS"
+                            asp-controller="PostIncpMissingANPR"
+                            asp-action="List"
+                            class="dropdown-item">
+                            Missing ANPR
+                            </a>
+                            <a asp-area="PostIncpMissingMIS"
+                            asp-controller="PostIncpMissingRFID"
+                            asp-action="List"
+                            class="dropdown-item">
+                            Missing RFID
+                            </a>
+                            </div>
+                            </div> *@
+
+                            <!-- UnPaired MIS -->
+                            @*   <div class="dropdown">
+                            <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-unpaired"
+                            role="button">
+                            <span>UnPaired MIS</span>
+                            <div class="arrow-down"></div>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="topnav-unpaired">
+                            <a asp-area="UnPairedMIS"
+                            asp-controller="UnPairedANPR"
+                            asp-action="List"
+                            class="dropdown-item">
+                            UnPaired ANPR
+                            </a>
+                            <a asp-area="UnPairedMIS"
+                            asp-controller="UnPairedRFID"
+                            asp-action="List"
+                            class="dropdown-item">
+                            UnPaired RFID
+                            </a>
+                            </div>
+                            </div> *@
+
+                            <!-- Traffic Count Summary -->
+                            @*  <div class="dropdown">
+                            <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-traffic"
+                            role="button">
+                            <span>Traffic Count Summary</span>
+                            <div class="arrow-down"></div>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="topnav-traffic">
+                            <a asp-area="TrafficCountSummary"
+                            asp-controller="TrafficCountANPR"
+                            asp-action="List"
+                            class="dropdown-item fw-semibold">
+                            Traffic Count Summary ANPR
+                            </a>
+
+                            <a asp-area="TrafficCountSummary"
+                            asp-controller="TrafficCountRFID"
+                            asp-action="List"
+                            class="dropdown-item fw-semibold">
+                            Traffic Count Summary RFID
+                            </a>
+                            </div>
+                            </div> *@
+                            <!-- Traffic MIS  -->
+                            @* <div class="dropdown">
+                            <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-traffic"
+                            role="button">
+                            <span>Hourly Traffic ANPR</span>
+                            <div class="arrow-down"></div>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="topnav-traffic">
+                            <a asp-area="TrafficMIS"
+                            asp-controller="HourlyTrafficANPR"
+                            asp-action="List"
+                            class="dropdown-item fw-semibold">
+                            Hourly Traffic ANPR
+                            </a>
+                            </div>
+                            </div>
+                            <div class="dropdown">
+                            <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-traffic"
+                            role="button">
+                            <span>Hourly Traffic RFID</span>
+                            <div class="arrow-down"></div>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="topnav-traffic">
+                            <a asp-area="TrafficMIS"
+                            asp-controller="HourlyTrafficRFID"
+                            asp-action="List"
+                            class="dropdown-item fw-semibold">
+                            Hourly Traffic RFID
+                            </a>
+                            </div>
+                            </div>
+                            <div class="dropdown">
+                            <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-traffic"
+                            role="button">
+                            <span>Weekly Traffic ANPR</span>
+                            <div class="arrow-down"></div>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="topnav-traffic">
+                            <a asp-area="TrafficMIS"
+                            asp-controller="WeeklyTrafficANPR"
+                            asp-action="List"
+                            class="dropdown-item fw-semibold">
+                            Weekly Traffic ANPR
+                            </a>
+                            </div>
+                            </div>
+                            <div class="dropdown">
+                            <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-traffic"
+                            role="button">
+                            <span>Weekly Traffic RFID</span>
+                            <div class="arrow-down"></div>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="topnav-traffic">
+                            <a asp-area="TrafficMIS"
+                            asp-controller="WeeklyTrafficRFID"
+                            asp-action="List"
+                            class="dropdown-item fw-semibold">
+                            Weekly Traffic RFID
+                            </a>
+                            </div>
+                            </div> *@
+
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>Audit</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+                            <div class="dropdown">
+                                <a asp-area="AuditMIS"
+                                   asp-controller="PairRFID"
+                                   asp-action="MissingAnprList" class="dropdown-item">
+                                    Missing ANPR
+                                </a>
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditTxn"
+                                   asp-action="List"
+                                   class="dropdown-item">
+                                    Audit ANPR
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+
+
+
+
+                    @* <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-pages" role="button">
+                    <i data-feather="grid"></i><span data-key="t-apps">Apps</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-pages">
+
+                    <a href="apps-calendar.html" class="dropdown-item" data-key="t-calendar">Calendar</a>
+                    <a href="apps-chat.html" class="dropdown-item" data-key="t-chat">Chat</a>
+
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-email"
+                    role="button">
+                    <span data-key="t-email">Email</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-email">
+                    <a href="apps-email-inbox.html" class="dropdown-item" data-key="t-inbox">Inbox</a>
+                    <a href="apps-email-read.html" class="dropdown-item" data-key="t-read-email">Read Email</a>
+                    </div>
+                    </div>
+
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-invoice"
+                    role="button">
+                    <span data-key="t-invoices">Invoices</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-invoice">
+                    <a href="apps-invoices-list.html" class="dropdown-item" data-key="t-invoice-list">Invoice List</a>
+                    <a href="apps-invoices-detail.html" class="dropdown-item" data-key="t-invoice-detail">Invoice Detail</a>
+                    </div>
+                    </div>
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-contact"
+                    role="button">
+                    <span data-key="t-contacts">Contacts</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-contact">
+                    <a href="apps-contacts-grid.html" class="dropdown-item" data-key="t-user-grid">User Grid</a>
+                    <a href="apps-contacts-list.html" class="dropdown-item" data-key="t-user-list">User List</a>
+                    <a href="apps-contacts-profile.html" class="dropdown-item" data-key="t-profile">Profile</a>
+                    </div>
+                    </div>
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle d-flex justify-content-between align-items-center" href="#" id="topnav-contact"
+                    role="button">
+                    <span data-key="t-contacts" class="">Blog</span>
+                    <span class="badge bg-danger-subtle text-danger">New</span>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-contact">
+                    <a href="apps-blog-grid.html" class="dropdown-item" data-key="t-blog-grid">Blog Grid</a>
+                    <a href="apps-blog-list.html" class="dropdown-item" data-key="t-blog-list">Blog List</a>
+                    <a href="apps-blog-detail.html" class="dropdown-item" data-key="t-blog-details">Blog Details</a>
+                    </div>
+                    </div>
+                    </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-components" role="button">
+                    <i data-feather="box"></i><span data-key="t-components">Components</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-components">
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-form"
+                    role="button">
+                    <span data-key="t-forms">Forms</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-form">
+                    <a href="form-elements.html" class="dropdown-item" data-key="t-form-elements">Basic Elements</a>
+                    <a href="form-validation.html" class="dropdown-item" data-key="t-form-validation">Validation</a>
+                    <a href="form-advanced.html" class="dropdown-item" data-key="t-form-advanced">Advanced Plugins</a>
+                    <a href="form-editors.html" class="dropdown-item" data-key="t-form-editors">Editors</a>
+                    <a href="form-uploads.html" class="dropdown-item" data-key="t-form-upload">File Upload</a>
+                    <a href="form-wizard.html" class="dropdown-item" data-key="t-form-wizard">Wizard</a>
+                    <a href="form-mask.html" class="dropdown-item" data-key="t-form-mask">Mask</a>
+                    </div>
+                    </div>
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-table"
+                    role="button">
+                    <span data-key="t-tables">Tables</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-table">
+                    <a href="tables-basic.html" class="dropdown-item" data-key="t-basic-tables">Bootstrap Basic</a>
+                    <a href="tables-datatable.html" class="dropdown-item" data-key="t-data-tables">Data Tables</a>
+                    <a href="tables-responsive.html" class="dropdown-item" data-key="t-responsive-table">Responsive</a>
+                    <a href="tables-editable.html" class="dropdown-item" data-key="t-editable-table">Editable</a>
+                    </div>
+                    </div>
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-charts"
+                    role="button">
+                    <span data-key="t-charts">Charts</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-charts">
+                    <a href="charts-apex.html" class="dropdown-item" data-key="t-apex-charts">Apex charts</a>
+                    <a href="charts-echart.html" class="dropdown-item" data-key="t-e-charts">E charts</a>
+                    <a href="charts-chartjs.html" class="dropdown-item" data-key="t-chartjs-charts">Chartjs</a>
+                    <a href="charts-knob.html" class="dropdown-item" data-key="t-knob-charts">Jquery Knob</a>
+                    <a href="charts-sparkline.html" class="dropdown-item" data-key="t-sparkline-charts">Sparkline</a>
+                    </div>
+                    </div>
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-icons"
+                    role="button">
+                    <span data-key="t-icons">Icons</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-icons">
+                    <a href="icons-boxicons.html" class="dropdown-item" data-key="t-boxicons">Boxicons</a>
+                    <a href="icons-materialdesign.html" class="dropdown-item" data-key="t-material-design">Material Design</a>
+                    <a href="icons-dripicons.html" class="dropdown-item" data-key="t-dripicons">Dripicons</a>
+                    <a href="icons-fontawesome.html" class="dropdown-item" data-key="t-font-awesome">Font Awesome 5</a>
+                    </div>
+                    </div>
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-map" role="button">
+                    <span data-key="t-maps">Maps</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-map">
+                    <a href="maps-google.html" class="dropdown-item" data-key="t-g-maps">Google</a>
+                    <a href="maps-vector.html" class="dropdown-item" data-key="t-v-maps">Vector</a>
+                    <a href="maps-leaflet.html" class="dropdown-item" data-key="t-l-maps">Leaflet</a>
+                    </div>
+                    </div>
+                    </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-more" role="button">
+                    <i data-feather="file-text"></i><span data-key="t-extra-pages">Extra Pages</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-more">
+
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-auth" role="button">
+                    <span data-key="t-authentication">Authentication</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-auth">
+                    <a href="auth-login.html" class="dropdown-item" data-key="t-login">Login</a>
+                    <a href="auth-register.html" class="dropdown-item" data-key="t-register">Register</a>
+                    <a href="auth-recoverpw.html" class="dropdown-item" data-key="t-recover-password">Recover Password</a>
+                    <a href="auth-lock-screen.html" class="dropdown-item" data-key="t-lock-screen">Lock Screen</a>
+                    <a href="auth-logout.html" class="dropdown-item" data-key="t-logout">Log Out</a>
+                    <a href="auth-confirm-mail.html" class="dropdown-item" data-key="t-confirm-mail">Confirm Mail</a>
+                    <a href="auth-email-verification.html" class="dropdown-item" data-key="t-email-verification">Email verification</a>
+                    <a href="auth-two-step-verification.html" class="dropdown-item" data-key="t-two-step-verification">Two step verification</a>
+                    </div>
+                    </div>
+                    <div class="dropdown">
+                    <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-utility" role="button">
+                    <span data-key="t-utility">Utility</span> <div class="arrow-down"></div>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="topnav-utility">
+                    <a href="pages-starter.html" class="dropdown-item" data-key="t-starter-page">Starter Page</a>
+                    <a href="pages-maintenance.html" class="dropdown-item" data-key="t-maintenance">Maintenance</a>
+                    <a href="pages-comingsoon.html" class="dropdown-item" data-key="t-coming-soon">Coming Soon</a>
+                    <a href="pages-timeline.html" class="dropdown-item" data-key="t-timeline">Timeline</a>
+                    <a href="pages-faqs.html" class="dropdown-item" data-key="t-faqs">FAQs</a>
+                    <a href="pages-pricing.html" class="dropdown-item" data-key="t-pricing">Pricing</a>
+                    <a href="pages-404.html" class="dropdown-item" data-key="t-error-404">Error 404</a>
+                    <a href="pages-500.html" class="dropdown-item" data-key="t-error-500">Error 500</a>
+                    </div>
+                    </div>
+                    </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle arrow-none" href="layouts-horizontal.html" role="button">
+                    <i data-feather="layout"></i><span data-key="t-horizontal">Horizontal</span>
+                    </a>
+                    </li> *@
+
+                </ul>
+            </div>
+        </nav>
+    </div>
+</div>

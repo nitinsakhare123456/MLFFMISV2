@@ -1,0 +1,371 @@
+﻿@{
+    ViewBag.PageTitle = "Audit MIS-> ANPR -> UV List";
+    if (ViewBag.Info_UserType == "Admin")
+        Layout = "_Layout";
+    else if (ViewBag.Info_UserType == "Auditor")
+        Layout = "_LayoutAuditor";
+}
+
+<div class="row app_form" id="div_form1">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body mt-0 pt-0" id="form1_data">
+                <partial name="PartialViews/_AuditANPRUVList" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section PageJS {
+
+    <script>
+        $(document).ready(function () {
+            var div_form1 = $('#div_form1');
+
+            function showData() {
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/AuditANPRUVList",
+                    method: "GET",
+                    data: $('#form1').serialize(),
+                    displayID: "form1_data",
+                    callback: function () {
+                    }
+                });
+            }
+            div_form1.on('click', '#btn_show', showData);
+
+            //-- mark as Plate Tempered
+            div_form1.on('click', "a[id^='markpt_']", function () {
+                var ids = $(this).attr('id').replace('markpt_', '');
+                
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/AuditANPR_MarkPT",
+                    method: "POST",
+                    data: {
+                        "Data_Ids": ids + ';'
+                    },
+                    successMsg: "Record updated successfully",
+                    callback: function () {
+                       
+                        $('#undopt_' + ids).removeClass('hide');
+                        $('#markpt_' + ids).addClass('hide');
+                    }
+                });
+            });
+
+            //-- Undo mark as Plate Tempered
+            div_form1.on('click', "a[id^='undopt_']", function () {
+                var ids = $(this).attr('id').replace('undopt_', '');
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/AuditANPR_UndoMarkPT",
+                    method: "POST",
+                    data: {
+                        "Data_Ids": ids + ';'
+                    },
+                    successMsg: "Record updated successfully",
+                    callback: function () {
+                        $('#undopt_' + ids).addClass('hide');
+                        $('#markpt_' + ids).removeClass('hide');
+                    }
+                });
+            });
+
+            //-- fake
+            div_form1.on('click', "a[id^='fake_']", function () {
+                if (!confirm("Are you sure to mark it as FAKE ?")) return;
+
+                var ids = $(this).attr('id').replace('fake_', '') + ';';
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/AuditANPR_MakeFake",
+                    method: "POST",
+                    data: {
+                        "Data_Ids": ids
+                    },
+                    successMsg: "Record updated successfully",
+                    callback: function () {
+                        showData();
+                    }
+                });
+            });
+
+            
+            //--- update
+            div_form1.on('click', "a[id^='update_']", function () {
+                var id = $(this).attr('id').replace('update_', '');
+                var vrn = $('#txt_vrn_' + id).val();
+                var cls = $('#ddl_cls_' + id).val();
+                var axl = $('#txt_axl_' + id).val();
+
+                var err = '';
+                if (vrn.length < 5)
+                    err += 'Valid VRN required,';
+
+                if (err != "") {
+                    $.fn.displayMsg("Error!", "Please review the below error:" + err, "error");
+                    return;
+                }
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/AuditANPR_UpdateVRN",
+                    method: "POST",
+                    data: {
+                        "PostInceptionId": id,
+                        "VehNO": vrn,
+                        "CchClass": cls,
+                        "AxleCount": axl
+                    },
+                    successMsg: "Record updated successfully",
+                    callback: function () {
+                        showData();
+                    }
+                });
+            });
+
+
+            //--- show/hide controls
+            div_form1.on('click', "a[id^='edit_']", function () {
+                var id = $(this).attr('id').replace('edit_', '');
+                $(this).addClass('hide');
+                $('#update_' + id).removeClass('hide');
+                $('#cancel_' + id).removeClass('hide');
+                $('#txt_vrn_' + id).removeClass('hide');
+                $('#ddl_cls_' + id).removeClass('hide');
+               // $('#txt_axl_' + id).removeClass('hide');
+                $('#sp_vrn_' + id).addClass('hide');
+                $('#sp_cls_' + id).addClass('hide');
+               // $('#sp_axl_' + id).addClass('hide');
+                $('#txt_vrn_' + id).val($('#sp_vrn_' + id).html());
+                var cls = $('#ddl_cls_' + id).attr('data-id');
+                $('#ddl_cls_' + id + ' option').filter(function () {
+                    return $(this).val() === cls;
+                }).prop("selected", true);
+
+                //hide other controls
+                $('#fake_' + id).addClass('hide');
+                $('#txt_vrn_' + id).focus().select();
+            });
+
+            div_form1.on('click', "a[id^='cancel_']", function () {
+                var id = $(this).attr('id').replace('cancel_', '');
+                $('#update_' + id).addClass('hide');
+                $('#cancel_' + id).addClass('hide');
+                $('#txt_vrn_' + id).addClass('hide');
+                $('#ddl_cls_' + id).addClass('hide');
+               // $('#txt_axl_' + id).addClass('hide');
+                $('#sp_vrn_' + id).removeClass('hide');
+                $('#sp_cls_' + id).removeClass('hide');
+               // $('#sp_axl_' + id).removeClass('hide');
+                $('#edit_' + id).removeClass('hide');
+                //show other controls
+                $('#fake_' + id).removeClass('hide');
+            });
+
+
+
+            //--- Update bulk status
+            function setStatus(status) {
+                var ids = '';
+                $("input[type='checkbox']").each(function () {
+                    if ($(this).prop('checked'))
+                        ids += $(this).attr('id').replace('chk_', '') + ';';
+                });
+                if (ids == '') {
+                    $.fn.displayMsg("Error!", "Please select any record.", "error");
+                    return;
+                }
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/AuditANPR_" + status,
+                    method: "POST",
+                    data: {
+                        "Data_Ids": ids
+                    },
+                    successMsg: "Record updated successfully",
+                    callback: function () {
+                        showData();
+                    }
+                });
+            }
+            div_form1.on('click', '#btn_update_fake', function () {
+                setStatus('MakeFake');
+            });
+            div_form1.on('click', '#btn_update_nontollable', function () {
+                setStatus('MakeNonTollable');
+            });
+            div_form1.on('click', '#btn_update_fake_top', function () {
+                setStatus('MakeFake');
+            });
+            div_form1.on('click', '#btn_update_nontollable_top', function () {
+                setStatus('MakeNonTollable');
+            });
+
+            div_form1.on('click', '#schkall', function () { selectAllChk(); });
+            div_form1.on('click', '#schkall_top', function () { selectAllChk(); });
+            function selectAllChk()
+            {
+                if ($('#schkall').html() == 'Select All') {
+                    $('.checkbox').prop('checked', 'checked');
+                    $('#schkall').html('Un-Select All');
+                    $('#schkall_top').html('Un-Select All');
+                    $('.labelforbox').html(' Un-Select');
+
+                }
+                else {
+                    $('#schkall').html('Select All');
+                    $('#schkall_top').html('Select All');
+                    $('.labelforbox').html(' Select');
+                    $('.checkbox').prop('checked', false);
+                }
+            }
+            div_form1.on('change', '.checkbox', function () {
+                var id = $(this).attr('id').replace('chk_', '');
+                if ($('#chk_' + id).prop('checked')) {
+                    $('#lbl_' + id).html(' Un-Select');
+                }
+                else {
+                    $('#lbl_' + id).html(' Select');
+                }
+            });
+
+
+            $(document).on("click", ".openImageModal", function () {
+                var imgUrl = $(this).data("img");
+                $("#modalImage").attr("src", imgUrl);
+                var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+                modal.show();
+            });
+
+            $(document).on('click', '.lnkvedio', function () {
+                var id = $(this).attr('data-id');
+                var type = $(this).attr('data-type');
+                var lane = $(this).attr('data-lane');
+                $.ajax({
+                    url: '/InceptionMIS/VideoClip/GetVedio_v2',
+                    type: 'GET',
+                    data: { 'id': id, 'type': type, 'lane': lane },
+
+                    success: function (videoUrls) {
+
+                        if (!videoUrls || videoUrls.length === 0) {
+                            alert("No videos found");
+                            return;
+                        }
+
+                        videoUrls = decodeURIComponent(videoUrls);
+                        if (videoUrls.indexOf('ikshana') != -1) {
+                            videoUrls = videoUrls.split("?url=")[1];
+                            videoUrls = videoUrls.replace('images/', '');
+
+                            $('#iframeloader').removeClass('hide');
+                            $('#videoPlayer').addClass('hide');
+                            $('#videoiframe').addClass('hide').attr('src', videoUrls);
+                            $('#videoSource').attr('src', '');
+
+                            // iframe load event
+                            $('#videoiframe').off('load').on('load', function () {
+                                $('#iframeloader').addClass('hide');
+                                $('#videoiframe').removeClass('hide');
+                            });
+
+                            // show modal
+                            const modalElement2 = document.getElementById('myModal');
+                            const modal2 = new bootstrap.Modal(modalElement2);
+                            // remove previous hidden events
+                            modalElement2.removeEventListener('hidden.bs.modal', window.videoModalCloseHandler);
+                            // store handler globally
+                            window.videoModalCloseHandler = function () {
+                                $('#videoiframe').attr('src', '');
+                                $('#iframeloader').addClass('hide');
+                                $('#videoiframe').addClass('hide');
+                            };
+
+                            // add event once
+                            modalElement2.addEventListener('hidden.bs.modal', window.videoModalCloseHandler);
+                            modal2.show();
+
+
+                            /*
+                            $('#iframeloader').removeClass('hide');
+                            $('#videoPlayer').addClass('hide');
+                            $('#videoiframe').attr('src', videoUrls);
+                            $('#videoSource').attr('src', '');
+                            $('#videoiframe').removeClass('hide');
+
+                            // show modal
+                            const modalElement2 = document.getElementById('myModal');
+                            const modal2 = new bootstrap.Modal(modalElement2);
+
+                            // stop video when modal closes
+                            modalElement2.addEventListener('hidden.bs.modal', function () {
+                                $('#videoiframe').attr('src', '');
+                                $('#iframeloader').addClass('hide');
+                                $('#videoiframe').addClass('hide');
+                            });
+                            modal2.show();
+
+                            $("#videoiframe").on("load", function () {
+                                $('#iframeloader').addClass('hide');
+                            });
+                            */
+                            return;
+                        }
+                        $('#videoiframe').addClass('hide');
+                        $('#videoiframe').attr('src', '');
+                        $('#videoPlayer').removeClass('hide');
+
+
+                        //--- old
+                        let currentIndex = 0;
+
+                        const player = document.getElementById('videoPlayer');
+                        const source = document.getElementById('videoSource');
+
+                        function playVideo(index) {
+                            source.src = videoUrls[index];
+                            player.load();
+                            player.play();
+                        }
+
+                        function onEnded() {
+                            currentIndex++;
+                            if (currentIndex < videoUrls.length) {
+                                playVideo(currentIndex);
+                            }
+                        }
+
+                        // reset player
+                        player.pause();
+                        player.removeAttribute('src');
+                        player.load();
+
+                        // important: prevent duplicate binding
+                        player.removeEventListener('ended', onEnded);
+                        player.addEventListener('ended', onEnded);
+
+                        // start first video
+                        playVideo(currentIndex);
+
+                        // show modal
+                        //new bootstrap.Modal(document.getElementById('myModal')).show();
+                        const modalElement = document.getElementById('myModal');
+                        const modal = new bootstrap.Modal(modalElement);
+
+                        // stop video when modal closes
+                        modalElement.addEventListener('hidden.bs.modal', function () {
+                            player.pause();
+                            source.src = "";
+                            player.load();
+                        });
+
+                        // show modal
+                        modal.show();
+                    },
+
+                    error: function () {
+                        alert("Failed to load videos");
+                    }
+                });
+            });
+        });
+
+    </script>
+}
+

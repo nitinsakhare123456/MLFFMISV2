@@ -1,0 +1,25 @@
+﻿.hide {
+    display: none !important;
+}
+
+.custom-modal-dialog {
+    max-width: 90vw;
+    width: 90vw;
+    height: 90vh;
+    margin: auto;
+}
+
+.custom-modal-dialog .modal-content {
+    height: 90vh;
+}
+
+.custom-modal-body {
+    overflow: auto;
+    text-align: center;
+    background: #f8f9fa;
+}
+
+.custom-modal-body img {
+    max-width: none; /* allow original size */
+    height: auto;
+}

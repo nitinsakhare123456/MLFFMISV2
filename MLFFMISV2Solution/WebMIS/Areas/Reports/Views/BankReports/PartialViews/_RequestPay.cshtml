@@ -1,0 +1,102 @@
+﻿@using System.Data
+@model BankReportsVM
+
+<form id="form1" class="mb-4">
+
+    <input type="hidden" asp-for="IsPostBack" value="true" />
+    <input type="hidden" asp-for="UserKey" value="@Model.UserKey" />
+
+    @{
+        var from_dt = Model.FromDateFilter.ToString("dd-MMM-yyyy HH:mm");
+        var to_dt = Model.ToDateFilter.ToString("dd-MMM-yyyy HH:mm");
+    }
+
+    <!-- ================= FILTER SECTION ================= -->
+    <div class="row mb-4 p-4 rounded border bg-light">
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">From Date</label>
+            <input type="text" asp-for="FromDateFilter"
+                   value="@from_dt"
+                   class="form-control rounded-3 flatpickr" />
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">To Date</label>
+            <input type="text" asp-for="ToDateFilter"
+                   value="@to_dt"
+                   class="form-control rounded-3 flatpickr" />
+        </div>
+
+       @*  <div class="col-md-2">
+            <label class="form-label fw-semibold">Direction</label>
+            <select asp-for="GantryDirFilter" asp-items="@Model.GantryDirDropDown" class="form-select rounded-3">
+                <option value="">Both Direction</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label fw-semibold">Type</label>
+            <select asp-for="GantryTypeFilter" asp-items="@Model.GantryTypeDropDown" class="form-select rounded-3">
+                <option value="">Both Types</option>
+            </select>
+        </div> *@
+
+        <div class="col-md-2 d-flex align-items-end mb-3">
+            <button id="btn_show"
+                    type="button"
+                    class="btn btn-primary w-100 rounded-3 fw-semibold shadow-sm">
+                🔍 Search
+            </button>
+        </div>
+    </div>
+    <!-- ================= FILTER SECTION END ================= -->
+</form>
+
+@if (Model.DataTable.IsNull())
+{
+    <p class="alert alert-danger">Something went wrong!</p>
+}
+else if (Model.DataTable.Rows.Count == 0)
+{
+    <p class="alert alert-secondary">No record found</p>
+}
+else
+{
+    <table id="tbl_data" class="table table-responsive table-bordered table-hover table-sm align-content-center">
+        <thead>
+            <tr>
+                <th class="text-center" style="width:150px !important;">Total<br />Requests</th>
+                <th class="text-center" style="width:150px !important;">Posted<br />To Bank</th>
+                <th class="text-center" style="width:150px !important;">Pending<br />Requests</th>
+                <th class="text-center" style="width:150px !important;">Responses<br />Received</th>
+                <th class="text-center" style="width:150px !important;">Pending<br />Responses</th>
+                <th class="text-center" style="width:150px !important;">Accepted<br />Transactions</th>
+                <th class="text-center" style="width:150px !important;">Rejected<br />Transactions</th>
+                <th class="text-center" style="width:150px !important;">E-Notice<br />Generated</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                var table = Model.DataTable;
+                foreach (DataRow row in table.Rows)
+                {
+                    <tr>
+                        <td class="text-center"><b>@row["total_reqpay"].ToString()</b></td>
+                        <td class="text-center">@row["sent_reqpay"].ToString()</td>
+                        <td class="text-center"><b>@row["pending_reqpay"].ToString()</b></td>
+                        <td class="text-center">@row["rcvd_response"].ToString()</td>
+                        <td class="text-center">@row["pending_response"].ToString()</td>
+                        <td class="text-center"><b>@row["accept"].ToString()</b></td>
+                        <td class="text-center">@row["reject"].ToString()</td>
+                        <td class="text-center">@row["enotice"].ToString()</td>
+                    </tr>
+                }
+            }
+        </tbody>
+        
+    </table>
+}
+
+
+

@@ -1,0 +1,212 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|e:\\inprogress\\wellborn\\_2026\\mlff\\mlffmisv2solution\\webmis\\areas\\reports\\views\\bankreports\\partialviews\\_reconciliationsummary.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|solutionrelative:webmis\\areas\\reports\\views\\bankreports\\partialviews\\_reconciliationsummary.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BE2EBC5-B17F-4253-87BD-5575F69C08FA}|DataAndModels\\DataAndModels.csproj|e:\\inprogress\\wellborn\\_2026\\mlff\\mlffmisv2solution\\dataandmodels\\datarepository\\bankreports\\bankreportsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2BE2EBC5-B17F-4253-87BD-5575F69C08FA}|DataAndModels\\DataAndModels.csproj|solutionrelative:dataandmodels\\datarepository\\bankreports\\bankreportsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|e:\\inprogress\\wellborn\\_2026\\mlff\\mlffmisv2solution\\webmis\\areas\\reports\\controllers\\bankreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|solutionrelative:webmis\\areas\\reports\\controllers\\bankreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|e:\\inprogress\\wellborn\\_2026\\mlff\\mlffmisv2solution\\webmis\\areas\\reports\\views\\bankreports\\reconciliationdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|solutionrelative:webmis\\areas\\reports\\views\\bankreports\\reconciliationdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|e:\\inprogress\\wellborn\\_2026\\mlff\\mlffmisv2solution\\webmis\\areas\\reports\\views\\bankreports\\partialviews\\_reconciliationdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|solutionrelative:webmis\\areas\\reports\\views\\bankreports\\partialviews\\_reconciliationdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|e:\\inprogress\\wellborn\\_2026\\mlff\\mlffmisv2solution\\webmis\\areas\\reports\\views\\bankreports\\partialviews\\_revenuereport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|solutionrelative:webmis\\areas\\reports\\views\\bankreports\\partialviews\\_revenuereport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|e:\\inprogress\\wellborn\\_2026\\mlff\\mlffmisv2solution\\webmis\\areas\\reports\\views\\bankreports\\partialviews\\_requestpay.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EF488397-971E-4297-B77E-4CA63141B45C}|WebMIS\\WebMIS.csproj|solutionrelative:webmis\\areas\\reports\\views\\bankreports\\partialviews\\_requestpay.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BE2EBC5-B17F-4253-87BD-5575F69C08FA}|DataAndModels\\DataAndModels.csproj|e:\\inprogress\\wellborn\\_2026\\mlff\\mlffmisv2solution\\dataandmodels\\datamodels\\bankreports\\vm\\bankreportsvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2BE2EBC5-B17F-4253-87BD-5575F69C08FA}|DataAndModels\\DataAndModels.csproj|solutionrelative:dataandmodels\\datamodels\\bankreports\\vm\\bankreportsvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ReconciliationDetails.cshtml",
+              "DocumentMoniker": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Views\\BankReports\\ReconciliationDetails.cshtml",
+              "RelativeDocumentMoniker": "WebMIS\\Areas\\Reports\\Views\\BankReports\\ReconciliationDetails.cshtml",
+              "ToolTip": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Views\\BankReports\\ReconciliationDetails.cshtml",
+              "RelativeToolTip": "WebMIS\\Areas\\Reports\\Views\\BankReports\\ReconciliationDetails.cshtml",
+              "ViewState": "AQIAAA8AAAAAAAAAAAAAACAAAABHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T17:58:47.799Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_ReconciliationSummary.cshtml",
+              "DocumentMoniker": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_ReconciliationSummary.cshtml",
+              "RelativeDocumentMoniker": "WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_ReconciliationSummary.cshtml",
+              "ToolTip": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_ReconciliationSummary.cshtml",
+              "RelativeToolTip": "WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_ReconciliationSummary.cshtml",
+              "ViewState": "AQIAAD8AAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T17:18:46.475Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BankReportsController.cs",
+              "DocumentMoniker": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Controllers\\BankReportsController.cs",
+              "RelativeDocumentMoniker": "WebMIS\\Areas\\Reports\\Controllers\\BankReportsController.cs",
+              "ToolTip": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Controllers\\BankReportsController.cs",
+              "RelativeToolTip": "WebMIS\\Areas\\Reports\\Controllers\\BankReportsController.cs",
+              "ViewState": "AQIAADwAAAAAAAAAAAAIwHEAAAA6AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T15:58:24.63Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:135:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:138:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:141:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:139:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:140:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:142:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_RevenueReport.cshtml",
+              "DocumentMoniker": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_RevenueReport.cshtml",
+              "RelativeDocumentMoniker": "WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_RevenueReport.cshtml",
+              "ToolTip": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_RevenueReport.cshtml",
+              "RelativeToolTip": "WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_RevenueReport.cshtml",
+              "ViewState": "AQIAADYAAAAAAAAAAAAAAGgAAABLAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T15:51:24.082Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_ReconciliationDetails.cshtml",
+              "DocumentMoniker": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_ReconciliationDetails.cshtml",
+              "RelativeDocumentMoniker": "WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_ReconciliationDetails.cshtml",
+              "ToolTip": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_ReconciliationDetails.cshtml",
+              "RelativeToolTip": "WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_ReconciliationDetails.cshtml",
+              "ViewState": "AQIAADYAAAAAAAAAAAAAABQAAAA+AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T15:38:51.579Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BankReportsRepository.cs",
+              "DocumentMoniker": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\DataAndModels\\DataRepository\\BankReports\\BankReportsRepository.cs",
+              "RelativeDocumentMoniker": "DataAndModels\\DataRepository\\BankReports\\BankReportsRepository.cs",
+              "ToolTip": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\DataAndModels\\DataRepository\\BankReports\\BankReportsRepository.cs",
+              "RelativeToolTip": "DataAndModels\\DataRepository\\BankReports\\BankReportsRepository.cs",
+              "ViewState": "AQIAAEMAAAAAAAAAAAAawE8AAAAqAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T15:39:20.489Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_RequestPay.cshtml",
+              "DocumentMoniker": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_RequestPay.cshtml",
+              "RelativeDocumentMoniker": "WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_RequestPay.cshtml",
+              "ToolTip": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_RequestPay.cshtml",
+              "RelativeToolTip": "WebMIS\\Areas\\Reports\\Views\\BankReports\\PartialViews\\_RequestPay.cshtml",
+              "ViewState": "AQIAADkAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-04T17:18:54.878Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BankReportsVM.cs",
+              "DocumentMoniker": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\DataAndModels\\DataModels\\BankReports\\VM\\BankReportsVM.cs",
+              "RelativeDocumentMoniker": "DataAndModels\\DataModels\\BankReports\\VM\\BankReportsVM.cs",
+              "ToolTip": "E:\\InProgress\\Wellborn\\_2026\\MLFF\\MLFFMISV2Solution\\DataAndModels\\DataModels\\BankReports\\VM\\BankReportsVM.cs",
+              "RelativeToolTip": "DataAndModels\\DataModels\\BankReports\\VM\\BankReportsVM.cs",
+              "ViewState": "AQIAABUAAAAAAAAAAAA3wBwAAAAqAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T15:55:29.091Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

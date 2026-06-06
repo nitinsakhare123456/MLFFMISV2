@@ -1,0 +1,156 @@
+﻿@using DataAndModels.AppData;
+@using DataAndModels.DataModels.TrafficCountSummary.VM
+@using System.Data;
+@model InceptionLidarVM
+
+@{
+    var dset = Model?.Result?.Object as DataSet;
+}
+
+<form id="form1" method="post" class="mb-4">
+
+    <input type="hidden" asp-for="IsPostBack" value="true" />
+    <input type="hidden" asp-for="UserKey" value="@Model.UserKey" />
+
+    @{
+        var from_dt = Model.FromDateFilter.ToString("dd-MMM-yyyy HH:mm");
+        var to_dt = Model.ToDateFilter.ToString("dd-MMM-yyyy HH:mm");
+    }
+
+    <!-- ================= FILTER SECTION ================= -->
+    <div class="row mb-4 p-4 rounded border bg-light">
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">From Date</label>
+            <input type="text" asp-for="FromDateFilter"
+                   value="@from_dt"
+                   class="form-control rounded-3 flatpickr" />
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">To Date</label>
+            <input type="text" asp-for="ToDateFilter"
+                   value="@to_dt"
+                   class="form-control rounded-3 flatpickr" />
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">Gantry</label>
+            <select asp-for="GantryFilter"
+                    asp-items="@Model.GantryDropDown"
+                    class="form-select rounded-3">
+            </select>
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end mb-3">
+            <button id="btn_show"
+                    type="button"
+                    class="btn btn-primary w-100 rounded-3 fw-semibold shadow-sm">
+                🔍 Search Records
+            </button>
+        </div>
+    </div>
+    <!-- ================= FILTER SECTION END ================= -->
+</form>
+
+<div class="row rounded border">
+    <div class="col-md-12 mb-3 mt-3">
+
+        @if (Model == null)
+        {
+            <div class="alert alert-info">
+                <h5 class="mb-0">Select From Filter</h5>
+            </div>
+        }
+        else if (dset == null || dset.Tables.Count == 0)
+        {
+            @Html.Raw(FormWork.NoRecordFoundUI())
+        }
+        else
+        {
+            var table = dset.Tables[0];
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle mb-0">
+                    <thead class="table-light text-center">
+                        <tr class="fw-semibold text-secondary">
+
+                            <th>Lane</th>
+
+                            <th>Total Count</th>
+                            <th>Car Count</th>
+                            <th>LCV Count</th>
+                            <th>Bike Count</th>
+                            <th>Truck Count</th>
+                            <th>Auto Count</th>
+                            <th>Bicycle Count</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="text-center">
+                        @{
+                            int i = 1;
+                            double gTotal = 0;
+
+                            int grandTot = 0;
+                            int grandCar = 0;
+                            int grandLcv = 0;
+                            int grandBike = 0;
+                            int grandTruck = 0;
+                            int grandAuto = 0;
+                            int grandBicycle = 0;
+
+
+                            @foreach (DataRow row in table.Rows)
+                            {
+                                // Add Lane 1 values
+                                grandTot += Convert.ToInt32(row["l1_tot_cnt"]) + Convert.ToInt32(row["l2_tot_cnt"]);
+                                grandCar += Convert.ToInt32(row["l1_car_cnt"]) + Convert.ToInt32(row["l2_car_cnt"]);
+                                grandLcv += Convert.ToInt32(row["l1_lcv_cnt"]) + Convert.ToInt32(row["l2_lcv_cnt"]);
+                                grandBike += Convert.ToInt32(row["l1_bike_cnt"]) + Convert.ToInt32(row["l2_bike_cnt"]);
+                                grandTruck += Convert.ToInt32(row["l1_truck_cnt"]) + Convert.ToInt32(row["l2_truck_cnt"]);
+                                grandAuto += Convert.ToInt32(row["l1_auto_cnt"]) + Convert.ToInt32(row["l2_auto_cnt"]);
+                                grandBicycle += Convert.ToInt32(row["l1_bicycle_cnt"]) + Convert.ToInt32(row["l2_bicycle_cnt"]);
+
+                                <tr>
+                                    <td>Lane 1</td>
+                                    <td>@row["l1_tot_cnt"]</td>
+                                    <td>@row["l1_car_cnt"]</td>
+                                    <td>@row["l1_lcv_cnt"]</td>
+                                    <td>@row["l1_bike_cnt"]</td>
+                                    <td>@row["l1_truck_cnt"]</td>
+                                    <td>@row["l1_auto_cnt"]</td>
+                                    <td>@row["l1_bicycle_cnt"]</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Lane 2</td>
+                                    <td>@row["l2_tot_cnt"]</td>
+                                    <td>@row["l2_car_cnt"]</td>
+                                    <td>@row["l2_lcv_cnt"]</td>
+                                    <td>@row["l2_bike_cnt"]</td>
+                                    <td>@row["l2_truck_cnt"]</td>
+                                    <td>@row["l2_auto_cnt"]</td>
+                                    <td>@row["l2_bicycle_cnt"]</td>
+                                </tr>
+                            }
+
+                            <tr>
+                                <td colspan="1"><b>Grand Total</b></td>
+                                <td><b>@grandTot</b></td>
+                                <td><b>@grandCar</b></td>
+                                <td><b>@grandLcv</b></td>
+                                <td><b>@grandBike</b></td>
+                                <td><b>@grandTruck</b></td>
+                                <td><b>@grandAuto</b></td>
+                                <td><b>@grandBicycle</b></td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+            </div>
+        }
+
+    </div>
+</div>

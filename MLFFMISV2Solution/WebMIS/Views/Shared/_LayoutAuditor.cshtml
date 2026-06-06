@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>@ViewBag.PageTitle</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="~/assets/images/favicon.ico">
+
+    <partial name="Layout/_CSS" />
+
+    @RenderSection("PageCSS", required: false)
+
+</head>
+
+<body data-layout-scrollable="true" data-layout="horizontal" data-layout-size="boxed-xx">
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <partial name="Layout/_Header" />
+
+        <partial name="Layout/_TopNavbarAuditor" />
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <partial name="Layout/_Breadcrumbs" />
+
+                    @RenderBody()
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+            <partial name="Layout/_Footer" />
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+    
+    <partial name="Layout/_RightSidebar" />
+    <partial name="Layout/_JS" />
+    @RenderSection("PageJS", required: false)
+</body>
+</html>

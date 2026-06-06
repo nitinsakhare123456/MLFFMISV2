@@ -1,0 +1,111 @@
+﻿@using System.Data
+@model BankReportsVM
+
+<form id="form1" class="mb-4">
+
+    <input type="hidden" asp-for="IsPostBack" value="true" />
+    <input type="hidden" asp-for="UserKey" value="@Model.UserKey" />
+
+    @{
+        var from_dt = Model.FromDateFilter.ToString("dd-MMM-yyyy HH:mm");
+        var to_dt = Model.ToDateFilter.ToString("dd-MMM-yyyy HH:mm");
+    }
+
+    <!-- ================= FILTER SECTION ================= -->
+    <div class="row mb-4 p-4 rounded border bg-light">
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">From Date</label>
+            <input type="text" asp-for="FromDateFilter"
+                   value="@from_dt"
+                   class="form-control rounded-3 flatpickr" />
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">To Date</label>
+            <input type="text" asp-for="ToDateFilter"
+                   value="@to_dt"
+                   class="form-control rounded-3 flatpickr" />
+        </div>
+
+        @* <div class="col-md-2">
+        <label class="form-label fw-semibold">Direction</label>
+        <select asp-for="GantryDirFilter" asp-items="@Model.GantryDirDropDown" class="form-select rounded-3">
+        <option value="">Both Direction</option>
+        </select>
+        </div>
+        <div class="col-md-2">
+        <label class="form-label fw-semibold">Type</label>
+        <select asp-for="GantryTypeFilter" asp-items="@Model.GantryTypeDropDown" class="form-select rounded-3">
+        <option value="">Both Types</option>
+        </select>
+        </div> *@
+
+        <div class="col-md-2 d-flex align-items-end mb-3">
+            <button id="btn_show"
+                    type="button"
+                    class="btn btn-primary w-100 rounded-3 fw-semibold shadow-sm">
+                🔍 Search
+            </button>
+        </div>
+    </div>
+    <!-- ================= FILTER SECTION END ================= -->
+</form>
+
+@if (Model.DataTable.IsNull())
+{
+    <p class="alert alert-danger">Something went wrong!</p>
+}
+else if (Model.DataTable.Rows.Count == 0)
+{
+    <p class="alert alert-secondary">No record found</p>
+}
+else
+{
+    <table id="tbl_data" class="table table-responsive table-bordered table-hover table-sm align-content-center">
+        <thead>
+            <tr>
+                <th class="text-center" style="width:150px !important;">Traffic Count</th>
+                <th class="text-center" style="width:150px !important;">TRC Amount</th>
+                <th class="text-center" style="width:150px !important;">Discount</th>
+                <th class="text-center" style="width:150px !important;">Total Amount</th>
+                <th class="text-center" style="width:150px !important;">E-Notice Amount</th>
+                <th class="text-center" style="width:250px !important;">Grand Total Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                double tot_traffic_count = 0, tot_trc_amount = 0, tot_discount = 0, tot_total_amount = 0, tot_enotice_amount = 0, tot_grand_total_amount = 0;
+                var table = Model.DataTable;
+                foreach (DataRow row in table.Rows)
+                {
+                    <tr>
+                        <td class="text-center">@row["traffic_count"].ToString()</td>
+                        <td class="text-center">@row["trc_amount"].ToString()</td>
+                        <td class="text-center">@row["discount"].ToString()</td>
+                        <td class="text-center">@row["total_amount"].ToString()</td>
+                        <td class="text-center">@row["enotice_amount"].ToString()</td>
+                        <td class="text-center">@row["grand_total_amount"].ToString()</td>
+                    </tr>
+                    tot_traffic_count += row["traffic_count"].ToDouble();
+                    tot_trc_amount += row["trc_amount"].ToDouble();
+                    tot_discount += row["discount"].ToDouble();
+                    tot_total_amount += row["total_amount"].ToDouble();
+                    tot_enotice_amount += row["enotice_amount"].ToDouble();
+                    tot_grand_total_amount += row["grand_total_amount"].ToDouble();
+                }
+            }
+        </tbody>
+        @* <tfoot>
+            <tr>
+
+                <th>@tot_traffic_count</th>
+                <th>@tot_trc_amount</th>
+                <th>@tot_discount</th>
+                <th>@tot_total_amount</th>
+                <th>@tot_enotice_amount</th>
+                <th>@tot_grand_total_amount</th>
+            </tr>
+        </tfoot> *@
+    </table>
+}

@@ -1,0 +1,177 @@
+﻿@{
+    ViewBag.PageTitle = "Inception MIS-> ANPR -> Anpr Details List";
+}
+
+<div class="row app_form" id="div_form1">
+    <div class="col-md-12">
+        <div class="card-body mt-0 pt-0" id="form1_data">
+            <partial name="PartialViews/_Details" />
+        </div>
+    </div>
+</div>
+
+@section PageJS {
+
+    <script>
+
+        $(document).ready(function () {
+
+            var div_form1 = $('#div_form1');
+
+            
+
+            div_form1.on('click', '#btn_show', function () {
+                $.fn.webSubmit({
+                    action: "/InceptionMIS/ANPR/Details",
+                    method: "GET",
+                    data: $('#form1').serialize(),
+                    displayID: "form1_data",
+                    callback: function () {
+
+                    }
+                });
+            });
+
+            $(document).on('click', '.lnkvedio', function () {
+                var id = $(this).attr('data-id');
+                var gantry = $(this).attr('data-gantry');
+                var type = $(this).attr('data-type');
+                $.ajax({
+                    url: '/InceptionMIS/VideoClip/GetVedio_ByInception',
+                    type: 'GET',
+                    data: { 'id': id, 'gantry': gantry, 'type': type },
+
+                    success: function (videoUrls) {
+
+                        if (!videoUrls || videoUrls.length === 0) {
+                            alert("No videos found");
+                            return;
+                        }
+
+                        videoUrls = decodeURIComponent(videoUrls);
+                        if (videoUrls.indexOf('ikshana') != -1) {
+                            videoUrls = videoUrls.split("?url=")[1];
+                            videoUrls = videoUrls.replace('images/', '');
+
+                            $('#iframeloader').removeClass('hide');
+                            $('#videoPlayer').addClass('hide');
+                            $('#videoiframe').addClass('hide').attr('src', videoUrls);
+                            $('#videoSource').attr('src', '');
+
+                            // iframe load event
+                            $('#videoiframe').off('load').on('load', function () {
+                                $('#iframeloader').addClass('hide');
+                                $('#videoiframe').removeClass('hide');
+                            });
+
+                            // show modal
+                            const modalElement2 = document.getElementById('myModal');
+                            const modal2 = new bootstrap.Modal(modalElement2);
+                            // remove previous hidden events
+                            modalElement2.removeEventListener('hidden.bs.modal', window.videoModalCloseHandler);
+                            // store handler globally
+                            window.videoModalCloseHandler = function () {
+                                $('#videoiframe').attr('src', '');
+                                $('#iframeloader').addClass('hide');
+                                $('#videoiframe').addClass('hide');
+                            };
+
+                            // add event once
+                            modalElement2.addEventListener('hidden.bs.modal', window.videoModalCloseHandler);
+                            modal2.show();
+
+
+                            /*
+                            $('#iframeloader').removeClass('hide');
+                            $('#videoPlayer').addClass('hide');
+                            $('#videoiframe').attr('src', videoUrls);
+                            $('#videoSource').attr('src', '');
+                            $('#videoiframe').removeClass('hide');
+
+                            // show modal
+                            const modalElement2 = document.getElementById('myModal');
+                            const modal2 = new bootstrap.Modal(modalElement2);
+
+                            // stop video when modal closes
+                            modalElement2.addEventListener('hidden.bs.modal', function () {
+                                $('#videoiframe').attr('src', '');
+                                $('#iframeloader').addClass('hide');
+                                $('#videoiframe').addClass('hide');
+                            });
+                            modal2.show();
+
+                            $("#videoiframe").on("load", function () {
+                                $('#iframeloader').addClass('hide');
+                            });
+                            */
+                            return;
+                        }
+                        $('#videoiframe').addClass('hide');
+                        $('#videoiframe').attr('src', '');
+                        $('#videoPlayer').removeClass('hide');
+
+
+                        //--- old
+                        let currentIndex = 0;
+
+                        const player = document.getElementById('videoPlayer');
+                        const source = document.getElementById('videoSource');
+
+                        function playVideo(index) {
+                            source.src = videoUrls[index];
+                            player.load();
+                            player.play();
+                        }
+
+                        function onEnded() {
+                            currentIndex++;
+                            if (currentIndex < videoUrls.length) {
+                                playVideo(currentIndex);
+                            }
+                        }
+
+                        // reset player
+                        player.pause();
+                        player.removeAttribute('src');
+                        player.load();
+
+                        // important: prevent duplicate binding
+                        player.removeEventListener('ended', onEnded);
+                        player.addEventListener('ended', onEnded);
+
+                        // start first video
+                        playVideo(currentIndex);
+
+                        // show modal
+                        //new bootstrap.Modal(document.getElementById('myModal')).show();
+                        const modalElement = document.getElementById('myModal');
+                        const modal = new bootstrap.Modal(modalElement);
+
+                        // stop video when modal closes
+                        modalElement.addEventListener('hidden.bs.modal', function () {
+                            player.pause();
+                            source.src = "";
+                            player.load();
+                        });
+
+                        // show modal
+                        modal.show();
+                    },
+
+                    error: function () {
+                        alert("Failed to load videos");
+                    }
+                });
+            });
+
+
+            $(document).on("click", ".openImageModal", function () {
+                var imgUrl = $(this).data("img");
+                $("#modalImage").attr("src", imgUrl);
+                var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+                modal.show();
+            });
+        });
+
+    </script>
+}

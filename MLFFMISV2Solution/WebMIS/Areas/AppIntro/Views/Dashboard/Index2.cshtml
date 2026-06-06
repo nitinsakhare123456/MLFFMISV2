@@ -1,0 +1,55 @@
+﻿<style>
+    .card-body.bg-light {
+        background: linear-gradient(135deg, #eef2f7, #f8fbff);
+    }
+
+    .form-control {
+        transition: 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #556ee6;
+            box-shadow: 0 0 8px rgba(85,110,230,0.3);
+        }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #556ee6, #34c38f);
+        border: none;
+    }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+</style>
+
+<div class="row app_form" id="div_form1">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body mt-0 pt-0" id="form1_data">
+                <partial name="PartialViews/_index2" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function applyFilter() {
+        var filterDate = $('#FromDateFilter').val()
+        $.fn.webSubmit({
+            action: '/AppIntro/Dashboard/Index2',
+            method: "GET",
+            data: { duration: filterDate },
+            displayID: 'form1_data',
+            showForm: div_form1,
+            callback: function () { }
+        });
+        
+    }
+
+
+   
+    
+
+</script>

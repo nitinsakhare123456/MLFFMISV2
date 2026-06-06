@@ -1,0 +1,76 @@
+﻿@using DataAndModels.AppData
+@using DataAndModels.DataModels.User.VM
+@using System.Data
+@model UserVM
+
+<form id="form3" asp-action="Update" asp-controller="User" method="post">
+
+    <input type="hidden" asp-for="UserKey" value="@Model.UserKey" />
+    <input type="hidden" asp-for="EncId" />
+
+    <div class="mb-3">
+        <label asp-for="File.GroupId"></label>
+        <span asp-validation-for="File.GroupId" class="text-danger float-end small"></span>
+        <select asp-for="File.GroupId" asp-items="@Model.GroupDropdown" data-choices class="form-select">
+            <option value="">Select Group</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="File.Name"></label>
+        <span asp-validation-for="File.Name" class="text-danger float-end small"></span>
+        <input type="text" asp-for="File.Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="File.Gender"></label>
+        <span asp-validation-for="File.Gender" class="text-danger float-end small"></span>
+        <select asp-for="File.Gender" data-choices class="form-select">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="File.Mobile"></label>
+        <span asp-validation-for="File.Mobile" class="text-danger float-end small"></span>
+        <input type="text" asp-for="File.Mobile" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="File.Email"></label>
+        <span asp-validation-for="File.Email" class="text-danger float-end small"></span>
+        <input type="text" asp-for="File.Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="File.IsActive"></label>
+        <span asp-validation-for="File.IsActive" class="text-danger float-end small"></span>
+        <select asp-for="File.IsActive" data-choices class="form-select">
+            <option value="True">Active</option>
+            <option value="False">InActive</option>
+        </select>
+    </div>
+
+
+    <div class="mt-4">
+        <button id="btn_update" type="button" class="btn btn-primary me-2">Update Record</button>
+        <button type="button" class="btn btn-outline-secondary me-2 close-form">Close</button>
+    </div>
+</form>
+
+
+<form id="form4" class="mt-5" asp-action="Delete" asp-controller="Lane" method="post">
+    <input type="hidden" asp-for="File.Id" />
+
+   @*  <div class="mt-5">
+         @Html.Raw(FormWork.DeleteText) 
+        <br />
+        <button type="button" id="btn_delete" class="btn btn-sm btn-block btn-danger text-capitalize">
+            <i class="bx bx bxs-trash font-size-16 align-middle me-2"></i>
+            Yes, I want to delete this record
+        </button>
+    </div> *@
+
+</form>

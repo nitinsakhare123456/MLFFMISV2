@@ -1,0 +1,55 @@
+﻿@model List<DataAndModels.DataModels.Vedio.VedioModel>
+
+@{
+    Layout = "";
+}
+
+<video id="videoPlayer"
+       controls
+       autoplay
+       muted
+       preload="auto"
+       width="100%">
+</video>
+
+<script src="~/assets/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<script>
+
+    // Dynamic videos from database
+    const videos = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.Select(x => x.VedioUrl)
+        ));
+
+    let currentIndex = 0;
+
+    const player = document.getElementById("videoPlayer");
+
+    function playCurrentVideo() {
+
+        if (currentIndex >= videos.length) {
+            console.log("Playlist finished");
+            return;
+        }
+
+        player.src = videos[currentIndex];
+
+        player.play()
+            .then(() => {
+                console.log("Playing:", videos[currentIndex]);
+            })
+            .catch(error => {
+                console.log("Autoplay blocked:", error);
+            });
+    }
+
+    // First video
+    playCurrentVideo();
+
+    // Auto next video
+    player.addEventListener("ended", () => {
+        currentIndex++;
+        playCurrentVideo();
+    });
+
+</script>

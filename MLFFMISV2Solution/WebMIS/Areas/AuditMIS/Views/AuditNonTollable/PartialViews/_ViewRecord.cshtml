@@ -1,0 +1,116 @@
+﻿@using DataAndModels.AppData;
+@using DataAndModels.DataModels.AuditAnpr.VM
+@model AuditAnprVM
+
+
+<form id="form2">
+    <input type="hidden" asp-for="UserKey" value="@Model.UserKey" />
+    <input type="hidden" asp-for="File.InceptionId" />
+    <input type="hidden" asp-for="File.Gantry" />
+
+
+    @if (Model.File != null)
+    {
+
+        <div class="row mb-3">
+
+            <div class="col-md-6">
+                <table class="table table-bordered table-hover table-striped table-responsive table-sm mt-3">
+                    <tr>
+                        <td><b>Event Date</b></td>
+                        <td colspan="3">@Model.File.EventDt.ToString("dd-MMM-yy HH:mm:ss")</td>
+                    </tr>
+                    <tr>
+                        <td><b>Event Id</b></td>
+                        <td colspan="3">@Model.File.EventUniqueId</td>
+                    </tr>
+                    <tr>
+                        <td><b>Lane</b></td>
+                        <td colspan="3">@Model.File.LaneId</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25%;"><b>Front VRN</b></td>
+                        <td>@Model.File.FrontVehNO.ToUpper()</td>
+                        <td style="width: 20%;"><b>Rear VRN</b></td>
+                        <td style="width: 25%;">@Model.File.RearVehNo.ToUpper()</td>
+                    </tr>
+                    <tr>
+                        <td><b>AVC Class</b></td>
+                        <td><b>@Model.File.CchClass</b></td>
+                        <td><b>Axle Count</b></td>
+                        <td>@Model.File.AxleCount</td>
+                    </tr>
+                    <tr>
+                        <td><b>EventPolicyMsg</b></td>
+                        <td colspan="3">@Model.File.EventPolicyMsg</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="col-md-6">
+                <table class="table table-bordered table-hover table-striped table-responsive table-sm mt-3">
+                    <tr>
+                        <th>New Class</th>
+                        <td colspan="3">
+                            <select class="form-select" asp-for="File.CchClass" asp-items="Model.CCHClassDropDown" style="border: solid 1px red;">
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>New Axle Count</th>
+                        <td colspan="3">
+                            <div class="w-50">
+                                <input class="form-control" asp-for="File.AxleCount" value="@Model.File.AxleCount" style="border: solid 1px red;" />
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>New VRN</th>
+                        <td colspan="3">
+                            <div class="w-50">
+                                <input class="form-control" asp-for="File.NewVehNo" value="@Model.File.FrontVehNO.ToUpper()" style="border: solid 1px red;" />
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="mt-4">
+                    <button id="btn_update" type="button" class="btn btn-primary me-2">Update Info</button>
+                    <button type="button" class="btn btn-outline-secondary me-2 close-form">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-6 text-center">
+                <img src="@Url.Action("Get", "Image", new { url = Model.File.FrontCamPlateImg, area = "" })" alt="Front Plate" />
+                <div class="mt-3">
+                    <a href="@Url.Action("Get", "Image", new { url = Model.File.FrontCamImg, area = "" })" target="_blank">
+                        <img src="@Url.Action("Get", "Image", new { url = Model.File.FrontCamImg, area = "" })"
+                             style="width: 100%; height: 100%; object-fit: contain;"
+                             alt="Front Image" />
+                        </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 text-center">
+                <img src="@Url.Action("Get", "Image", new { url = Model.File.RearCamPlateImg, area = "" })" alt="Rear Plate" />
+                <div class="mt-3">
+                    <a href="@Url.Action("Get", "Image", new { url = Model.File.RearCamImg, area = "" })" target="_blank">
+                        <img src="@Url.Action("Get", "Image", new { url = Model.File.RearCamImg, area = "" })"
+                             style="width: 100%; height: 100%; object-fit: contain;"
+                             alt="Front Image" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert-warning">
+            <h2>No Record!</h2>
+            <p class="text-warning">No record left to audit for the last search</p>
+        </div>
+    }
+</form>
+

@@ -1,0 +1,44 @@
+﻿@{
+    ViewBag.PageTitle = "Audit MIS-> ANPR Non Tollable -> List";
+    if (ViewBag.Info_UserType == "Admin")
+        Layout = "_Layout";
+    else if (ViewBag.Info_UserType == "Auditor")
+        Layout = "_LayoutAuditor";
+}
+
+<div class="row app_form" id="div_form1">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body mt-0 pt-0" id="form1_data">
+                <partial name="PartialViews/_AuditReportNonTollableList" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section PageJS {
+    <script>
+        $(document).ready(function () {
+            var div_form1 = $('#div_form1');
+            div_form1.on('click', '#btn_show', function () {
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditReports/AuditReportNonTollableList",
+                    method: "GET",
+                    data: $('#form1').serialize(),
+                    displayID: "form1_data",
+                    callback: function () {
+                        $('.checkbox').prop('checked', false);
+                    }
+                });
+            });
+            
+            $(document).on("click", ".openImageModal", function () {
+                var imgUrl = $(this).data("img");
+                $("#modalImage").attr("src", imgUrl);
+                var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+                modal.show();
+            });
+        });
+    </script>
+}
+

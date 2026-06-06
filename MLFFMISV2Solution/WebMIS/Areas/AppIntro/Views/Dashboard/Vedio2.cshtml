@@ -1,0 +1,51 @@
+﻿<div class="row app_form" id="div_form1">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body mt-0 pt-0" id="form1_data">
+                <partial name="PartialViews/_index" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section PageJS {
+<script>
+    $(document).ready(function () {
+        var div_form1 = $('#div_form1');
+        div_form1.on('click', '#btn_show', function () {
+            $.fn.webSubmit({
+                action: '/AppIntro/Dashboard/Index',
+                method: "GET",
+                data: $('#form1').serialize(),
+                displayID: 'form1_data',
+                callback: function () { }
+            });
+        });
+
+        $('#txtlink').click(function () {
+            $.fn.webSubmit({
+                action: '/AppIntro/Dashboard/Vedio2',
+                method: "GET",
+                data: "",
+                displayID: 'div_modal_data',
+                callback: function () {
+                    document.getElementById("myModal").style.display = "block";
+                }
+            });
+        });
+
+            function closeModal() {
+
+                const player = document.getElementById("videoPlayer");
+
+                if (player) {
+                    player.pause();
+                    player.src = "";
+                }
+
+                document.getElementById("myModal").style.display = "none";
+            }
+    });
+
+</script>
+}

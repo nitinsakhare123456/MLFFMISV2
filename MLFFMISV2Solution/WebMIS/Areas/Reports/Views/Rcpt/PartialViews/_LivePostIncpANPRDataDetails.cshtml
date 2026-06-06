@@ -1,0 +1,260 @@
+﻿@using DataAndModels.AppData;
+@using System.Data
+@model ReportsVM
+
+<form id="form2" method="post" class="mb-4">
+
+    <input type="hidden" asp-for="IsPostBack" value="true" />
+    <input type="hidden" asp-for="UserKey" value="@Model.UserKey" />
+
+    <!-- ================= FILTER SECTION ================= -->
+    <!-- ================= FILTER SECTION END ================= -->
+
+    <div class="col-md-12 mb-3">
+
+        @if (Model == null)
+        {
+            <div class="alert alert-info"><h3><span class="text-danger fs-5 ms-2">Select From Filter</span></h3></div>
+        }
+        else if (Model == null || Model.Table.Rows.Count == 0)
+        {
+            @Html.Raw(FormWork.NoRecordFoundUI())
+        }
+
+        else
+        {
+            <!-- ================= DATA TABLE (Modern UI) ================= -->
+
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle mb-0">
+                    <tbody class="text-center">
+                        @{
+
+                            DataTable dtTable = Model.Table;
+                            foreach (DataRow row in dtTable.Rows)
+                            {
+                                <tr>
+                                    <td colspan="3">
+                                        <table class="table table-sm table-hover align-middle mb-0">
+                                            <tbody class="text-center">
+                                                @{
+                                                    <tr>
+                                                        <td>
+                                                            @if (!string.IsNullOrEmpty(row["front_cam_img"].ToString()))
+                                                            {
+                                                                // <a href="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString()+row["front_cam_img"].ToString()), area = "" })" target="_blank">
+                                                                //     <img src="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString()+row["front_cam_img"].ToString()), area = "" })"
+                                                                //          style="width:100%;height:360px"
+                                                                //          alt="Front Image" />
+                                                                // </a>
+                                                                <a href="javascript:void(0);" class="openImageModal"
+                                                                   data-img="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString() + row["front_cam_img"].ToString()), area = "" })">
+                                                                    <img src="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString() + row["front_cam_img"].ToString()), area = "" })"
+                                                                         style="width:100%;height:360px" alt="Front Image" />
+                                                                </a>
+                                                            }
+                                                        </td>
+                                                        <td>
+                                                            @if (!string.IsNullOrEmpty(row["rear_cam_img"].ToString()))
+                                                            {
+                                                                // <a href="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString()+row["rear_cam_img"].ToString()), area = "" })" target="_blank">
+                                                                //     <img src="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString()+row["rear_cam_img"].ToString()), area = "" })"
+                                                                //          style="width:100%;height:360px"
+                                                                //          alt="Rear Image" />
+                                                                // </a>
+                                                                <a href="javascript:void(0);" class="openImageModal"
+                                                                   data-img="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString() + row["rear_cam_img"].ToString()), area = "" })">
+                                                                    <img src="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString() + row["rear_cam_img"].ToString()), area = "" })"
+                                                                         style="width:100%;height:360px" alt="Rear Image" />
+                                                                </a>
+                                                            }
+                                                        </td>
+                                                    </tr>
+
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3">
+                                        <table class="table table-sm table-hover align-middle mb-0">
+                                            <tbody class="text-center">
+                                                @{
+                                                    <tr><td>Front Cam Recording</td><td>Rear Cam Recording</td></tr>
+                                                    <tr>
+                                                        <td>
+                                                            @if (!string.IsNullOrEmpty(row["front_cam_recording"].ToString()))
+                                                            {
+                                                                // <a href="@Url.Action("GetVideo", "Image", new { url = (row["img_loc"].ToString()+row["front_cam_recording"].ToString()), area = "" })" target="_blank">
+                                                                //     <img src="~/assets/images/video.jpg"
+                                                                //          style="max-width:80px;"
+                                                                //          alt="Front Cam Recording" />
+                                                                // </a>
+                                                                <a href="javascript:void(0);" class="lnkvedio" data-id="@row["postincp_id"].ToString()" data-type="front" data-lane="@row["lane_id"].ToString()">
+                                                                    <img src="~/assets/images/video.jpg" style="max-width:60px;" alt="Front Cam Recording" />
+                                                                </a>
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="~/assets/images/no-video.jpg" style="max-width:60px;" alt="No Front Cam Recording" />
+                                                            }
+                                                        </td>
+                                                        <td>
+                                                            @if (!string.IsNullOrEmpty(row["rear_cam_recording"].ToString()))
+                                                            {
+                                                                // <a href="@Url.Action("GetVideo", "Image", new { url = (row["img_loc"].ToString()+row["rear_cam_recording"].ToString()), area = "" })" target="_blank">
+                                                                //     <img src="~/assets/images/video.jpg"
+                                                                //          style="max-width:80px;"
+                                                                //          alt="Front Cam Recording" />
+                                                                // </a>
+                                                                <a href="javascript:void(0);" class="lnkvedio" data-id="@row["postincp_id"].ToString()" data-type="rear" data-lane="@row["lane_id"].ToString()">
+                                                                    <img src="~/assets/images/video.jpg" style="max-width:60px;" alt="Rear Cam Recording" />
+                                                                </a>
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="~/assets/images/no-video.jpg" style="max-width:60px;" alt="No Rear Cam Recording" />
+                                                            }
+                                                        </td>
+
+                                                    </tr>
+                                                }
+                                            </tbody>
+
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3">
+                                        <table class="table table-sm table-hover align-middle mb-0">
+                                            <tbody class="text-center">
+                                                @{
+                                                    <tr>
+                                                        <td>
+                                                            @if (!string.IsNullOrEmpty(row["front_overview_recording"].ToString()))
+                                                            {
+                                                                <a href="javascript:void(0);" class="lnkvedio" data-id="@row["postincp_id"].ToString()" data-type="overf" data-lane="@row["lane_id"].ToString()">
+                                                                    <img src="~/assets/images/overview.jpg" alt="Front Overview Recording" />
+                                                                </a>
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="~/assets/images/no-overview.jpg" alt="No Front Overview Recording" />
+                                                            }
+                                                        </td>
+                                                        <td>
+                                                            @if (!string.IsNullOrEmpty(row["back_overview_recording"].ToString()))
+                                                            {
+                                                                <a href="javascript:void(0);" class="lnkvedio" data-id="@row["postincp_id"].ToString()" data-type="overr" data-lane="@row["lane_id"].ToString()">
+                                                                    <img src="~/assets/images/overview.jpg" alt="Rear Overview Recording" />
+                                                                </a>
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="~/assets/images/no-overview.jpg" alt="No Rear Overview Recording" title="No Rear Overview Recording" />
+                                                            }
+                                                        </td>
+
+                                                    </tr>
+                                                    
+                                                       }
+                                                   </tbody>
+
+                                               </table>
+                                           </td>
+                                       </tr>
+                                <tr>
+                                    <td>Front Timestamp </td>
+                                    <td>-</td>
+                                    <td>@row["front_timestamp"].ToDate().ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                                </tr>
+                                <tr>
+                                    <td>Rear Timestamp </td>
+                                    <td>-</td>
+                                    <td>@row["rear_timestamp"].ToDate().ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                                </tr>
+                                <tr>
+                                    <td>Gantry</td>
+                                    <td>-</td>
+                                    <td>@row["gantry_nm"].ToString()</td>
+                                </tr>
+                                <tr>
+                                    <td>Lane</td>
+                                    <td>-</td>
+                                    <td>@row["lane_id"].ToString()</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Type</td>
+                                    <td>-</td>
+                                    <td>@row["cch_class"].ToString()</td>
+                                </tr>
+                                <tr>
+                                    <td>Accuracy Level</td>
+                                    <td>-</td>
+                                    <td>@row["event_policy_id"].ToString()</td>
+                                </tr>
+                                <tr>
+                                    <td>Post Inception ID </td>
+                                    <td>-</td>
+                                    <td>@row["postincp_id"].ToString()</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3">
+                                        <table class="table table-sm table-hover align-middle mb-0">
+                                            <tbody class="text-center">
+                                                @{
+                                                    <tr><td>Front Number Plate</td><td>Rear Number Plate</td></tr>
+                                                    <tr>
+                                                        <td>
+                                                            @if (!string.IsNullOrEmpty(row["front_cam_plate_img"].ToString()))
+                                                            {
+                                                                // <a href="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString()+row["front_cam_plate_img"].ToString()), area = "" })" target="_blank">
+                                                                //     <img src="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString()+row["front_cam_plate_img"].ToString()), area = "" })"
+                                                                //          style="width:120px;height:60px"
+                                                                //          alt="Front Image" />
+                                                                // </a>
+                                                                <a href="javascript:void(0);" class="openImageModal"
+                                                                   data-img="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString() + row["front_cam_plate_img"].ToString()), area = "" })">
+                                                                    <img src="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString() + row["front_cam_plate_img"].ToString()), area = "" })"
+                                                                         style="width:120px;height:60px" alt="Front Image" />
+                                                                </a>
+                                                            }
+                                                        </td>
+                                                        <td>
+                                                            @if (!string.IsNullOrEmpty(row["rear_cam_plate_img"].ToString()))
+                                                            {
+                                                                // <a href="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString()+row["rear_cam_plate_img"].ToString()), area = "" })" target="_blank">
+                                                                //     <img src="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString()+row["rear_cam_plate_img"].ToString()), area = "" })"
+                                                                //          style="width:120px;height:60px"
+                                                                //          alt="Front Image" />
+                                                                // </a>
+                                                                <a href="javascript:void(0);" class="openImageModal"
+                                                                   data-img="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString() + row["rear_cam_plate_img"].ToString()), area = "" })">
+                                                                    <img src="@Url.Action("Get", "Image", new { url = (row["img_loc"].ToString() + row["rear_cam_plate_img"].ToString()), area = "" })"
+                                                                         style="width:120px;height:60px" alt="Rear Image" />
+                                                                </a>
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                    <tr><td>@row["front_veh_no"].ToString()</td><td>@row["rear_veh_no"].ToString()</td></tr>
+                                                }
+                                            </tbody>
+
+                                        </table>
+                                </td></tr>
+                            }
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+            <!-- ================= DATA TABLE END ================= -->
+        }
+
+    </div>
+
+</form>

@@ -1,0 +1,372 @@
+﻿<div class="topnav">
+    <div class="container-fluid">
+        <nav class="navbar navbar-light navbar-expand-lg topnav-menu">
+
+            <div class="collapse navbar-collapse" id="topnav-menu-content">
+                <ul class="navbar-nav">
+
+                    @* <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" asp-area="AppIntro"
+                           asp-controller="Dashboard"
+                           asp-action="Index" id="topnav-dashboard" role="button">
+                            <i data-feather="home"></i><span data-key="t-dashboards">Dashboard</span>
+                        </a>
+                    </li> *@
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" asp-area="AppIntro"
+                           asp-controller="Dashboard"
+                           asp-action="Index" id="topnav-dashboard" role="button">
+                            <i data-feather="layout"></i><span data-key="t-dashboards">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" asp-area="Reports"
+                           asp-controller="Rcpt"
+                           asp-action="LivePostIncpANPRData" id="topnav-dashboard" role="button">
+                            <i data-feather="radio"></i><span data-key="t-dashboards">Live Monitoring</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>Inception</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+                            <div class="dropdown">
+                                <a asp-area="InceptionMIS" asp-controller="ANPR" asp-action="Summary" class="dropdown-item">ANPR Report</a>
+                                <a asp-area="InceptionMIS" asp-controller="ANPR" asp-action="Details" class="dropdown-item">ANPR Detail Report</a>
+                                <a asp-area="InceptionMIS"
+                                   asp-controller="RFID"
+                                   asp-action="Summary"
+                                   class="dropdown-item">
+                                    RFID Summary Report
+                                </a>
+                                <a asp-area="InceptionMIS" 
+                                asp-controller="RFID" 
+                                asp-action="Details" 
+                                class="dropdown-item">
+                                RFID Detail Report</a>
+                                <a asp-area="InceptionMIS"
+                                   asp-controller="ANPR"
+                                   asp-action="AccuracySummary"
+                                   class="dropdown-item">
+                                    ANPR Accuracy Report
+                                </a>
+                                <a asp-area="InceptionMIS"
+                                   asp-controller="Lidar"
+                                   asp-action="Summary"
+                                   class="dropdown-item">
+                                    Lidar Data Report
+                                </a>
+                                <a asp-area="InceptionMIS"
+                                   asp-controller="Radar"
+                                   asp-action="List"
+                                   class="dropdown-item">
+                                    Radar Data Report
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>Post-Inception</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+                            <div class="dropdown">
+                                <a asp-area="PostInceptionMIS"
+                                   asp-controller="PostInceptionANPR"
+                                   asp-action="Summary"
+                                   class="dropdown-item">
+                                   ANPR Summary Report
+                                </a>
+                                <a asp-area="PostInceptionMIS"
+                                   asp-controller="PostInceptionANPR"
+                                   asp-action="Details"
+                                   class="dropdown-item">
+                                    ANPR Detail Report
+                                </a>
+                                <a asp-area="PostInceptionMIS"
+                                   asp-controller="PostInceptionRFID"
+                                   asp-action="Summary"
+                                   class="dropdown-item">
+                                    RFID Report
+                                </a>
+                                <a asp-area="PostInceptionMIS"
+                                   asp-controller="PostInceptionRFID"
+                                   asp-action="Details"
+                                   class="dropdown-item">
+                                    RFID Detail Report
+                                </a>
+                                <a asp-area="PostInceptionMIS"
+                                   asp-controller="PostInceptionANPR"
+                                   asp-action="Accuracy"
+                                   class="dropdown-item">
+                                   ANPR Accuracy Report
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>Paired Data</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+                            <div class="dropdown">
+                                <a asp-area="PairedMIS"
+                                   asp-controller="Paired"
+                                   asp-action="Summary"
+                                   class="dropdown-item">
+                                    Paired Report
+                                </a>
+                                <a asp-area="PairedMIS"
+                                   asp-controller="Paired"
+                                   asp-action="RFIDWithNoANPR"
+                                   class="dropdown-item">
+                                    RFID With No ANPR
+                                </a>
+                                <a asp-area="PairedMIS"
+                                   asp-controller="Paired"
+                                   asp-action="RFIDWithANPR"
+                                   class="dropdown-item">
+                                    RFID With ANPR
+                                </a>
+                                <a asp-area="PairedMIS"
+                                   asp-controller="Paired"
+                                   asp-action="ANPRWithNoRFID"
+                                   class="dropdown-item">
+                                    ANPR With No RFID
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+
+
+                    <li class="nav-item dropdown hide">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>Audit</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+                            <div class="dropdown">
+                                @* <a asp-area="AuditMIS"
+                                   asp-controller="PairRFID"
+                                   asp-action="MissingAnprList" class="dropdown-item">
+                                    Audit Non-Tollable
+                                </a> *@
+                                @* <a asp-area="AuditMIS"
+                                   asp-controller="PairRFID"
+                                   asp-action="MissingAnprList" class="dropdown-item">
+                                    Missing ANPR
+                                </a>
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditTxn"
+                                   asp-action="List"
+                                   class="dropdown-item">
+                                    Audit ANPR
+                                </a>*@
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>Audit</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+                            <div class="dropdown">
+                               @*  <a asp-area="AuditMIS"
+                                   asp-controller="AuditNonTollable"
+                                   asp-action="AuditNonTollableList"
+                                   class="dropdown-item">
+                                    Audit Non-Tollable
+                                </a> *@
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditANPR"
+                                   asp-action="AuditANPRNonTollableList"
+                                   class="dropdown-item">
+                                    Audit Non-Tollable
+                                </a>
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditANPR"
+                                   asp-action="List"
+                                   class="dropdown-item">
+                                    Audit ANPR
+                                </a>
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditANPR"
+                                   asp-action="AuditANPRUVList"
+                                   class="dropdown-item">
+                                    <span>Audit UV</span>
+                                </a>
+
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditANPR"
+                                   asp-action="AuditANPRUndoList"
+                                   class="dropdown-item">
+                                   Undo Audit ANPR
+                                </a>
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditRFID"
+                                   asp-action="List"
+                                   class="dropdown-item">
+                                    <span>Audit RFID</span>
+                                </a>
+                                @* <a asp-area="AuditMIS"
+                                   asp-controller="AuditANPR"
+                                   asp-action="ReAuditList"
+                                   class="dropdown-item">
+                                   2nd Level Audit
+                                </a> *@
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>System Reports</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+                            <div class="dropdown">
+                                <a asp-area="PostInceptionMIS"
+                                   asp-controller="PostInceptionANPR"
+                                   asp-action="NonMergeANPR"
+                                   class="dropdown-item">
+                                    ANPR Not Processed
+                                </a>
+                                <a asp-area="PostInceptionMIS"
+                                   asp-controller="PostInceptionRFID"
+                                   asp-action="RFIDNotProcessedList"
+                                   class="dropdown-item">
+                                    RFID Not Processed
+                                </a>
+                                @* <a asp-area="AuditMIS"
+                                   asp-controller="AuditReports"
+                                   asp-action="AuditReportNonTollableList"
+                                   class="dropdown-item">
+                                    Audit Non-Tollable List
+                                </a> *@
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditReports"
+                                   asp-action="AuditReportANPRSummary"
+                                   class="dropdown-item">
+                                    Audit ANPR List
+                                </a>
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditReports"
+                                   asp-action="AuditReportOverViewSummary"
+                                   class="dropdown-item">
+                                    ANPR Overview Summary
+                                </a>
+                                <a asp-area="Reports"
+                                   asp-controller="Rcpt"
+                                   asp-action="ANPRAccuracySummaryByVRNAndClass"
+                                   class="dropdown-item">
+                                    ANPR Accuracy Summary
+                                </a>
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditReports"
+                                   asp-action="PlateTemperedReport"
+                                   class="dropdown-item">
+                                    Plate Tempered Report
+                                </a>
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditReports"
+                                   asp-action="ENoticeRegistered"
+                                   class="dropdown-item">
+                                    E-Notice Register Report
+                                </a>
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditReports"
+                                   asp-action="ENoticeUnRegistered"
+                                   class="dropdown-item">
+                                    E-Notice Un-Register Report
+                                </a>
+                                @* <a asp-area="AuditMIS"
+                                   asp-controller="AuditReports"
+                                   asp-action="PlazaDataSummary"
+                                   class="dropdown-item">
+                                    Plaza Data Summary
+                                </a>
+                                <a asp-area="AuditMIS"
+                                   asp-controller="AuditReports"
+                                   asp-action="PlazaMLFFCompareSummary"
+                                   class="dropdown-item">
+                                    Plaza-MLFF Comparison
+                                </a> *@
+
+                                @*  <a asp-area="AuditMIS"
+                                asp-controller="PairRFID"
+                                asp-action="MissingAnprList">
+                                <span>Pair RFID</span>
+                                </a> *@
+
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>Bank Reports</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+                            <div class="dropdown">
+                                <a asp-area="Reports" asp-controller="BankReports" asp-action="RequestPay" class="dropdown-item">
+                                    RequestPay Summary
+                                </a>
+                                <a asp-area="Reports" asp-controller="BankReports" asp-action="RevenueReport" class="dropdown-item">
+                                    Revenue Report
+                                </a>
+                                <a asp-area="Reports" asp-controller="BankReports" asp-action="ReconciliationSummary" class="dropdown-item">
+                                    Reconciliation Summary
+                                </a>
+                                <a asp-area="Reports" asp-controller="BankReports" asp-action="ReconciliationDetails" class="dropdown-item">
+                                    Reconciliation Details
+                                </a>
+                                <a asp-area="Reports" asp-controller="BankReports" asp-action="ConsolidatedReport" class="dropdown-item">
+                                    Consolidated Summary
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                            <i data-feather="bar-chart-2"></i>
+                            <span>Master</span>
+                            <div class="arrow-down"></div>
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+                            <div class="dropdown">
+                                <a asp-area="AppIntro" asp-controller="User" asp-action="Index" class="dropdown-item">
+                                    User Master
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+</div>

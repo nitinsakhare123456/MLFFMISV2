@@ -1,0 +1,759 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = WebMIS
+build_property.RootNamespace = WebMIS
+build_property.ProjectDir = G:\WellBornSoft\MLFFMISV2Solution\MLFFMISV2Solution\WebMIS\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = true
+build_property.MSBuildProjectDirectory = G:\WellBornSoft\MLFFMISV2Solution\MLFFMISV2Solution\WebMIS
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/Dashboard/Index - Copy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcRGFzaGJvYXJkXEluZGV4IC0gQ29weS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/Dashboard/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcRGFzaGJvYXJkXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/Dashboard/Index2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcRGFzaGJvYXJkXEluZGV4Mi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/Dashboard/PartialViews/_index - Copy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcRGFzaGJvYXJkXFBhcnRpYWxWaWV3c1xfaW5kZXggLSBDb3B5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/Dashboard/PartialViews/_index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcRGFzaGJvYXJkXFBhcnRpYWxWaWV3c1xfaW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/Dashboard/PartialViews/_index2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcRGFzaGJvYXJkXFBhcnRpYWxWaWV3c1xfaW5kZXgyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/Dashboard/Vedio.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcRGFzaGJvYXJkXFZlZGlvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/Dashboard/Vedio2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcRGFzaGJvYXJkXFZlZGlvMi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/User/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcVXNlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/User/PartialViews/_Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcVXNlclxQYXJ0aWFsVmlld3NcX0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/User/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcVXNlclxQYXJ0aWFsVmlld3NcX0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AppIntro/Views/User/PartialViews/_ViewRecord.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXBwSW50cm9cVmlld3NcVXNlclxQYXJ0aWFsVmlld3NcX1ZpZXdSZWNvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/AuditANPRNonTollableList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXEF1ZGl0QU5QUk5vblRvbGxhYmxlTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/AuditANPRUndoList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXEF1ZGl0QU5QUlVuZG9MaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/AuditANPRUVList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXEF1ZGl0QU5QUlVWTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/List - Copy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXExpc3QgLSBDb3B5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/PartialViews/_AuditANPRNonTollableList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXFBhcnRpYWxWaWV3c1xfQXVkaXRBTlBSTm9uVG9sbGFibGVMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/PartialViews/_AuditANPRUndoList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXFBhcnRpYWxWaWV3c1xfQXVkaXRBTlBSVW5kb0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/PartialViews/_AuditANPRUVList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXFBhcnRpYWxWaWV3c1xfQXVkaXRBTlBSVVZMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/PartialViews/_List - Copy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXFBhcnRpYWxWaWV3c1xfTGlzdCAtIENvcHkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXFBhcnRpYWxWaWV3c1xfTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/PartialViews/_ReAuditList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXFBhcnRpYWxWaWV3c1xfUmVBdWRpdExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/PartialViews/_ViewRecord.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXFBhcnRpYWxWaWV3c1xfVmlld1JlY29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditANPR/ReAuditList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRBTlBSXFJlQXVkaXRMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditNonTollable/AuditNonTollableList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXROb25Ub2xsYWJsZVxBdWRpdE5vblRvbGxhYmxlTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditNonTollable/PartialViews/_AuditNonTollableList - Copy (2).cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXROb25Ub2xsYWJsZVxQYXJ0aWFsVmlld3NcX0F1ZGl0Tm9uVG9sbGFibGVMaXN0IC0gQ29weSAoMikuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditNonTollable/PartialViews/_AuditNonTollableList - Copy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXROb25Ub2xsYWJsZVxQYXJ0aWFsVmlld3NcX0F1ZGl0Tm9uVG9sbGFibGVMaXN0IC0gQ29weS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditNonTollable/PartialViews/_AuditNonTollableList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXROb25Ub2xsYWJsZVxQYXJ0aWFsVmlld3NcX0F1ZGl0Tm9uVG9sbGFibGVMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditNonTollable/PartialViews/_ViewRecord.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXROb25Ub2xsYWJsZVxQYXJ0aWFsVmlld3NcX1ZpZXdSZWNvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/AuditReportANPRSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXEF1ZGl0UmVwb3J0QU5QUlN1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/AuditReportNonTollableList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXEF1ZGl0UmVwb3J0Tm9uVG9sbGFibGVMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/AuditReportOverViewSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXEF1ZGl0UmVwb3J0T3ZlclZpZXdTdW1tYXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/ENoticeRegistered.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXEVOb3RpY2VSZWdpc3RlcmVkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/ENoticeUnRegistered.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXEVOb3RpY2VVblJlZ2lzdGVyZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PartialViews/_AuditReportANPRSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBhcnRpYWxWaWV3c1xfQXVkaXRSZXBvcnRBTlBSU3VtbWFyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PartialViews/_AuditReportANPRSummaryDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBhcnRpYWxWaWV3c1xfQXVkaXRSZXBvcnRBTlBSU3VtbWFyeURldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PartialViews/_AuditReportNonTollableList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBhcnRpYWxWaWV3c1xfQXVkaXRSZXBvcnROb25Ub2xsYWJsZUxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PartialViews/_AuditReportOverViewSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBhcnRpYWxWaWV3c1xfQXVkaXRSZXBvcnRPdmVyVmlld1N1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PartialViews/_ENoticeRegistered.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBhcnRpYWxWaWV3c1xfRU5vdGljZVJlZ2lzdGVyZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PartialViews/_ENoticeUnRegistered.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBhcnRpYWxWaWV3c1xfRU5vdGljZVVuUmVnaXN0ZXJlZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PartialViews/_PlateTemperedReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBhcnRpYWxWaWV3c1xfUGxhdGVUZW1wZXJlZFJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PartialViews/_PlazaDataSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBhcnRpYWxWaWV3c1xfUGxhemFEYXRhU3VtbWFyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PartialViews/_PlazaMLFFCompareSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBhcnRpYWxWaWV3c1xfUGxhemFNTEZGQ29tcGFyZVN1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PartialViews/_UVReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBhcnRpYWxWaWV3c1xfVVZSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PlateTemperedReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBsYXRlVGVtcGVyZWRSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PlazaDataSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBsYXphRGF0YVN1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/PlazaMLFFCompareSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFBsYXphTUxGRkNvbXBhcmVTdW1tYXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditReports/UVReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSZXBvcnRzXFVWUmVwb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditRFID/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSRklEXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditRFID/PartialViews/_AuditRfid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSRklEXFBhcnRpYWxWaWV3c1xfQXVkaXRSZmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditRFID/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRSRklEXFBhcnRpYWxWaWV3c1xfTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditTxn/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRUeG5cTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditTxn/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRUeG5cUGFydGlhbFZpZXdzXF9MaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/AuditMIS/Views/AuditTxn/PartialViews/_ViewRecord.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQXVkaXRNSVNcVmlld3NcQXVkaXRUeG5cUGFydGlhbFZpZXdzXF9WaWV3UmVjb3JkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/DailyCollectionMIS/Views/DailyCollectionSummary/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRGFpbHlDb2xsZWN0aW9uTUlTXFZpZXdzXERhaWx5Q29sbGVjdGlvblN1bW1hcnlcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/DailyCollectionMIS/Views/DailyCollectionSummary/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRGFpbHlDb2xsZWN0aW9uTUlTXFZpZXdzXERhaWx5Q29sbGVjdGlvblN1bW1hcnlcUGFydGlhbFZpZXdzXF9MaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/DailyCollectionMIS/Views/DailyCollection/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRGFpbHlDb2xsZWN0aW9uTUlTXFZpZXdzXERhaWx5Q29sbGVjdGlvblxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/DailyCollectionMIS/Views/DailyCollection/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRGFpbHlDb2xsZWN0aW9uTUlTXFZpZXdzXERhaWx5Q29sbGVjdGlvblxQYXJ0aWFsVmlld3NcX0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/ANPR/AccuracySummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXEFOUFJcQWNjdXJhY3lTdW1tYXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/ANPR/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXEFOUFJcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/ANPR/PartialViews/_AccuracySummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXEFOUFJcUGFydGlhbFZpZXdzXF9BY2N1cmFjeVN1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/ANPR/PartialViews/_AccuracySummaryDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXEFOUFJcUGFydGlhbFZpZXdzXF9BY2N1cmFjeVN1bW1hcnlEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/ANPR/PartialViews/_Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXEFOUFJcUGFydGlhbFZpZXdzXF9EZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/ANPR/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXEFOUFJcUGFydGlhbFZpZXdzXF9MaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/ANPR/PartialViews/_Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXEFOUFJcUGFydGlhbFZpZXdzXF9TdW1tYXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/ANPR/Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXEFOUFJcU3VtbWFyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/Lidar/PartialViews/_Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXExpZGFyXFBhcnRpYWxWaWV3c1xfU3VtbWFyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/Lidar/Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXExpZGFyXFN1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/Radar/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXFJhZGFyXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/Radar/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXFJhZGFyXFBhcnRpYWxWaWV3c1xfTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/RFID/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXFJGSURcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/RFID/PartialViews/_Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXFJGSURcUGFydGlhbFZpZXdzXF9EZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/RFID/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXFJGSURcUGFydGlhbFZpZXdzXF9MaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/RFID/PartialViews/_RFIDReaderComparison.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXFJGSURcUGFydGlhbFZpZXdzXF9SRklEUmVhZGVyQ29tcGFyaXNvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/RFID/PartialViews/_RFIDReaderComparisonList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXFJGSURcUGFydGlhbFZpZXdzXF9SRklEUmVhZGVyQ29tcGFyaXNvbkxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/RFID/PartialViews/_Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXFJGSURcUGFydGlhbFZpZXdzXF9TdW1tYXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/RFID/RFIDReaderComparison.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXFJGSURcUkZJRFJlYWRlckNvbXBhcmlzb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/InceptionMIS/Views/RFID/Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSW5jZXB0aW9uTUlTXFZpZXdzXFJGSURcU3VtbWFyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/ANPRWithNoRFID.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxBTlBSV2l0aE5vUkZJRC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/PartialViews/_ANPRWithNoRFID.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxQYXJ0aWFsVmlld3NcX0FOUFJXaXRoTm9SRklELmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxQYXJ0aWFsVmlld3NcX0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/PartialViews/_RFIDWithANPR.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxQYXJ0aWFsVmlld3NcX1JGSURXaXRoQU5QUi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/PartialViews/_RFIDWithNoANPR.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxQYXJ0aWFsVmlld3NcX1JGSURXaXRoTm9BTlBSLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/PartialViews/_Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxQYXJ0aWFsVmlld3NcX1N1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/PartialViews/_SummaryList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxQYXJ0aWFsVmlld3NcX1N1bW1hcnlMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/PartialViews/_UnRegisteredANPR.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxQYXJ0aWFsVmlld3NcX1VuUmVnaXN0ZXJlZEFOUFIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/PartialViews/_UnRegisteredANPRDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxQYXJ0aWFsVmlld3NcX1VuUmVnaXN0ZXJlZEFOUFJEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/RFIDWithANPR.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxSRklEV2l0aEFOUFIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/RFIDWithNoANPR.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxSRklEV2l0aE5vQU5QUi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxTdW1tYXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PairedMIS/Views/Paired/UnRegisteredANPR.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUGFpcmVkTUlTXFZpZXdzXFBhaXJlZFxVblJlZ2lzdGVyZWRBTlBSLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionANPR/Accuracy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uQU5QUlxBY2N1cmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionANPR/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uQU5QUlxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionANPR/NonMergeANPR.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uQU5QUlxOb25NZXJnZUFOUFIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionANPR/PartialViews/_ANPRAccuracy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uQU5QUlxQYXJ0aWFsVmlld3NcX0FOUFJBY2N1cmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionANPR/PartialViews/_Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uQU5QUlxQYXJ0aWFsVmlld3NcX0RldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionANPR/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uQU5QUlxQYXJ0aWFsVmlld3NcX0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionANPR/PartialViews/_NonMergeANPR.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uQU5QUlxQYXJ0aWFsVmlld3NcX05vbk1lcmdlQU5QUi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionANPR/PartialViews/_Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uQU5QUlxQYXJ0aWFsVmlld3NcX1N1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionANPR/PartialViews/_SummaryBackup.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uQU5QUlxQYXJ0aWFsVmlld3NcX1N1bW1hcnlCYWNrdXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionANPR/Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uQU5QUlxTdW1tYXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionRFID/ActualRFIDList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uUkZJRFxBY3R1YWxSRklETGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionRFID/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uUkZJRFxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionRFID/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uUkZJRFxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionRFID/PartialViews/_ActualRFIDList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uUkZJRFxQYXJ0aWFsVmlld3NcX0FjdHVhbFJGSURMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionRFID/PartialViews/_Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uUkZJRFxQYXJ0aWFsVmlld3NcX0RldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionRFID/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uUkZJRFxQYXJ0aWFsVmlld3NcX0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionRFID/PartialViews/_RFIDNotProcessedList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uUkZJRFxQYXJ0aWFsVmlld3NcX1JGSUROb3RQcm9jZXNzZWRMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionRFID/PartialViews/_Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uUkZJRFxQYXJ0aWFsVmlld3NcX1N1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionRFID/RFIDNotProcessedList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uUkZJRFxSRklETm90UHJvY2Vzc2VkTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostInceptionMIS/Views/PostInceptionRFID/Summary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY2VwdGlvbk1JU1xWaWV3c1xQb3N0SW5jZXB0aW9uUkZJRFxTdW1tYXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostIncpMissingMIS/Views/PostIncpMissingANPR/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY3BNaXNzaW5nTUlTXFZpZXdzXFBvc3RJbmNwTWlzc2luZ0FOUFJcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostIncpMissingMIS/Views/PostIncpMissingANPR/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY3BNaXNzaW5nTUlTXFZpZXdzXFBvc3RJbmNwTWlzc2luZ0FOUFJcUGFydGlhbFZpZXdzXF9MaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostIncpMissingMIS/Views/PostIncpMissingRFID/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY3BNaXNzaW5nTUlTXFZpZXdzXFBvc3RJbmNwTWlzc2luZ1JGSURcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/PostIncpMissingMIS/Views/PostIncpMissingRFID/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUG9zdEluY3BNaXNzaW5nTUlTXFZpZXdzXFBvc3RJbmNwTWlzc2luZ1JGSURcUGFydGlhbFZpZXdzXF9MaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/BankReports/ConsolidatedReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xCYW5rUmVwb3J0c1xDb25zb2xpZGF0ZWRSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/BankReports/PartialViews/_ConsolidatedReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xCYW5rUmVwb3J0c1xQYXJ0aWFsVmlld3NcX0NvbnNvbGlkYXRlZFJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/BankReports/PartialViews/_ReconciliationDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xCYW5rUmVwb3J0c1xQYXJ0aWFsVmlld3NcX1JlY29uY2lsaWF0aW9uRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/BankReports/PartialViews/_ReconciliationSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xCYW5rUmVwb3J0c1xQYXJ0aWFsVmlld3NcX1JlY29uY2lsaWF0aW9uU3VtbWFyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/BankReports/PartialViews/_RequestPay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xCYW5rUmVwb3J0c1xQYXJ0aWFsVmlld3NcX1JlcXVlc3RQYXkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/BankReports/PartialViews/_RevenueReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xCYW5rUmVwb3J0c1xQYXJ0aWFsVmlld3NcX1JldmVudWVSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/BankReports/ReconciliationDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xCYW5rUmVwb3J0c1xSZWNvbmNpbGlhdGlvbkRldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/BankReports/ReconciliationSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xCYW5rUmVwb3J0c1xSZWNvbmNpbGlhdGlvblN1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/BankReports/RequestPay.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xCYW5rUmVwb3J0c1xSZXF1ZXN0UGF5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/BankReports/RevenueReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xCYW5rUmVwb3J0c1xSZXZlbnVlUmVwb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/Rcpt/ANPRAccuracySummaryByVRNAndClass.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xSY3B0XEFOUFJBY2N1cmFjeVN1bW1hcnlCeVZSTkFuZENsYXNzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/Rcpt/ConsolidatedSummary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xSY3B0XENvbnNvbGlkYXRlZFN1bW1hcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/Rcpt/DataValidationList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xSY3B0XERhdGFWYWxpZGF0aW9uTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/Rcpt/LivePostIncpANPRData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xSY3B0XExpdmVQb3N0SW5jcEFOUFJEYXRhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/Rcpt/PartialViews/_ANPRAccuracySummaryByVRNAndClass.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xSY3B0XFBhcnRpYWxWaWV3c1xfQU5QUkFjY3VyYWN5U3VtbWFyeUJ5VlJOQW5kQ2xhc3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/Rcpt/PartialViews/_DataValidationList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xSY3B0XFBhcnRpYWxWaWV3c1xfRGF0YVZhbGlkYXRpb25MaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/Rcpt/PartialViews/_LivePostIncpANPRData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xSY3B0XFBhcnRpYWxWaWV3c1xfTGl2ZVBvc3RJbmNwQU5QUkRhdGEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/Reports/Views/Rcpt/PartialViews/_LivePostIncpANPRDataDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xSY3B0XFBhcnRpYWxWaWV3c1xfTGl2ZVBvc3RJbmNwQU5QUkRhdGFEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficCountSummary/Views/TrafficCountANPR/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY0NvdW50U3VtbWFyeVxWaWV3c1xUcmFmZmljQ291bnRBTlBSXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficCountSummary/Views/TrafficCountANPR/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY0NvdW50U3VtbWFyeVxWaWV3c1xUcmFmZmljQ291bnRBTlBSXFBhcnRpYWxWaWV3c1xfTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficCountSummary/Views/TrafficCountRFID/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY0NvdW50U3VtbWFyeVxWaWV3c1xUcmFmZmljQ291bnRSRklEXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficCountSummary/Views/TrafficCountRFID/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY0NvdW50U3VtbWFyeVxWaWV3c1xUcmFmZmljQ291bnRSRklEXFBhcnRpYWxWaWV3c1xfTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/HourlyTrafficANPR/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xIb3VybHlUcmFmZmljQU5QUlxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/HourlyTrafficANPR/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xIb3VybHlUcmFmZmljQU5QUlxQYXJ0aWFsVmlld3NcX0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/HourlyTrafficRFID/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xIb3VybHlUcmFmZmljUkZJRFxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/HourlyTrafficRFID/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xIb3VybHlUcmFmZmljUkZJRFxQYXJ0aWFsVmlld3NcX0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/HourlyTraffic/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xIb3VybHlUcmFmZmljXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/HourlyTraffic/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xIb3VybHlUcmFmZmljXFBhcnRpYWxWaWV3c1xfTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/MonthlyFee/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xNb250aGx5RmVlXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/MonthlyFee/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xNb250aGx5RmVlXFBhcnRpYWxWaWV3c1xfTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/WeeklyTrafficANPR/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xXZWVrbHlUcmFmZmljQU5QUlxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/WeeklyTrafficANPR/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xXZWVrbHlUcmFmZmljQU5QUlxQYXJ0aWFsVmlld3NcX0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/WeeklyTrafficRFID/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xXZWVrbHlUcmFmZmljUkZJRFxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/WeeklyTrafficRFID/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xXZWVrbHlUcmFmZmljUkZJRFxQYXJ0aWFsVmlld3NcX0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/WeeklyTraffic/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xXZWVrbHlUcmFmZmljXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/TrafficMIS/Views/WeeklyTraffic/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVHJhZmZpY01JU1xWaWV3c1xXZWVrbHlUcmFmZmljXFBhcnRpYWxWaWV3c1xfTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/UnPairedMIS/Views/UnPairedANPR/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVW5QYWlyZWRNSVNcVmlld3NcVW5QYWlyZWRBTlBSXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/UnPairedMIS/Views/UnPairedANPR/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVW5QYWlyZWRNSVNcVmlld3NcVW5QYWlyZWRBTlBSXFBhcnRpYWxWaWV3c1xfTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/UnPairedMIS/Views/UnPairedRFID/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVW5QYWlyZWRNSVNcVmlld3NcVW5QYWlyZWRSRklEXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/UnPairedMIS/Views/UnPairedRFID/PartialViews/_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVW5QYWlyZWRNSVNcVmlld3NcVW5QYWlyZWRSRklEXFBhcnRpYWxWaWV3c1xfTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Areas/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Abhishek/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWJoaXNoZWtcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Harsh/PostInceptionANPR.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSGFyc2hcUG9zdEluY2VwdGlvbkFOUFIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Home/Index1.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleDEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Home/Index_page.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleF9wYWdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Home/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Home/Login2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxMb2dpbjIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/Layout/_Breadcrumbs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXExheW91dFxfQnJlYWRjcnVtYnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/Layout/_CSS.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXExheW91dFxfQ1NTLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/Layout/_Footer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXExheW91dFxfRm9vdGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/Layout/_Header.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXExheW91dFxfSGVhZGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/Layout/_JS.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXExheW91dFxfSlMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/Layout/_RightSidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXExheW91dFxfUmlnaHRTaWRlYmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/Layout/_TopNavbar - Copy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXExheW91dFxfVG9wTmF2YmFyIC0gQ29weS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/Layout/_TopNavbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXExheW91dFxfVG9wTmF2YmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/Layout/_TopNavbarAuditor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXExheW91dFxfVG9wTmF2YmFyQXVkaXRvci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/_LayoutAuditor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRBdWRpdG9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/_LoginLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2dpbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/_LoginLayout2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2dpbkxheW91dDIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/Uzair/PairedData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXphaXJcUGFpcmVkRGF0YS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/WellBornSoft/MLFFMISV2Solution/MLFFMISV2Solution/WebMIS/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

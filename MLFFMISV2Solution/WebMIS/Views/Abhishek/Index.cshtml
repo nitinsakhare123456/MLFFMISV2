@@ -1,0 +1,194 @@
+﻿@{
+    ViewData["Title"] = "Post Inception";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4e73df, #224abe);
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background: linear-gradient(135deg, #224abe, #1a3fa3);
+            }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: 0 0 0 0.15rem rgba(78, 115, 223, 0.25);
+            border-color: #4e73df;
+        }
+    </style>
+
+    <meta charset="utf-8" />
+    <title>Post-Inception</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- ================= FILTER SECTION (Modern UI) ================= -->
+    <!-- Page Heading -->
+    <div class="mb-3">
+        <h4 class="fw-semibold text-sm-start text-dark">Post Inception (RFID)</h4>
+        
+    </div>
+
+    <!-- ================= FILTER SECTION ================= -->
+    <div class="row mb-4 p-4 rounded border bg-light">
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">From Date</label>
+            <input type="date" class="form-control rounded-3">
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">To Date</label>
+            <input type="date" class="form-control rounded-3">
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">Gantry</label>
+            <select class="form-select rounded-3">
+                <option value="">Select Gantry</option>
+                <option>Entry</option>
+                <option>Exit</option>
+            </select>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">Lane</label>
+            <select class="form-select rounded-3">
+                <option value="">Select Lane</option>
+                <option>Lane_01</option>
+                <option>Lane_02</option>
+                <option>Lane_03</option>
+            </select>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">Tag ID</label>
+            <input type="text" class="form-control rounded-3" placeholder="Enter Tag ID">
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">Vehicle No</label>
+            <input type="text" class="form-control rounded-3" placeholder="Enter Vehicle No">
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end mb-3">
+            <button class="btn btn-primary w-100 rounded-3 fw-semibold shadow-sm">
+                🔍 Search Records
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- ================= FILTER SECTION END ================= -->
+    <!-- ================= DATA TABLE (Modern UI) ================= -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle mb-0">
+                    <thead class="table-light text-center">
+                        <tr class="fw-semibold text-secondary">
+                            <th>#</th>
+                            <th>From Date</th>
+                            <th>To Date</th>
+                            <th>Event UID</th>
+                            <th>Lane</th>
+                            <th>Tag ID</th>
+                            <th>Vehicle No</th>
+                            <th>Vehicle Class</th>
+                            <th>Gantry</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="text-center">
+                        <tr>
+                            <td>1</td>
+                            <td>01-10-2025</td>
+                            <td>02-10-2025</td>
+                            <td class="fw-semibold">085041</td>
+                            <td>Lane_01</td>
+                            <td class="text-break">35461FA8203288AC0EE898L0</td>
+                            <td>RJ04GB8867</td>
+                            <td>Axles</td>
+                            <td>
+                                <span class="badge bg-primary-subtle text-primary px-3">
+                                    Entry
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>06-11-2025</td>
+                            <td>10-11-2025</td>
+                            <td class="fw-semibold">065071</td>
+                            <td>Lane_02</td>
+                            <td class="text-break">58791FA8203288MC0UE898L0</td>
+                            <td>GJ19U8752</td>
+                            <td>Axles</td>
+                            <td>
+                                <span class="badge bg-danger-subtle text-danger px-3">
+                                    Exit
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>21-11-2025</td>
+                            <td>22-11-2025</td>
+                            <td class="fw-semibold">065741</td>
+                            <td>Lane_03</td>
+                            <td class="text-break">28791FA8203288MC0RE898L0</td>
+                            <td>GJ19U8752</td>
+                            <td>Axles</td>
+                            <td>
+                                <span class="badge bg-primary-subtle text-primary px-3">
+                                    Entry
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>4</td>
+                            <td>06-09-2025</td>
+                            <td>10-09-2025</td>
+                            <td class="fw-semibold">085041</td>
+                            <td>Lane_01</td>
+                            <td class="text-break">96461FA8203288AC0EE968L0</td>
+                            <td>UP65BM6007</td>
+                            <td>Axles</td>
+                            <td>
+                                <span class="badge bg-danger-subtle text-danger px-3">
+                                    Exit
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+    <!-- ================= DATA TABLE END ================= -->
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

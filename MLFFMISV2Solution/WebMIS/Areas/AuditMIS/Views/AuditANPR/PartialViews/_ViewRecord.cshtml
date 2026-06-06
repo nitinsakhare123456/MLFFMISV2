@@ -1,0 +1,116 @@
+﻿@using DataAndModels.AppData;
+@using DataAndModels.DataModels.AuditAnpr.VM
+@model AuditAnprVM
+
+
+<form id="form2" >
+    <input type="hidden" asp-for="UserKey" value="@Model.UserKey" />
+    <input type="hidden" asp-for="File.InceptionId" />
+    <input type="hidden" asp-for="File.Gantry" />
+    
+
+    @if(Model.File != null)
+    {
+      
+        <div class="row">
+            <div class="col-md-6">
+                <table class="table table-bordered table-hover table-striped table-responsive table-sm mt-3">
+                    <tr>
+                           <th>Event Date</th>
+                           <td>@Model.File.EventDt.ToString("dd-MMM-yy HH:mm:ss")</td>
+                    </tr>
+                       <tr>
+                           <th>Event Unique Id</th>
+                           <td>@Model.File.EventUniqueId</td>
+                       </tr>
+                    <tr>
+                        <th>Lane Code</th>
+                           <td>@Model.File.LaneId</td>
+                    </tr>
+
+                    <tr>
+                        <th>Front Vehicle No.</th>
+                           <td>@Model.File.FrontVehNO.ToUpper()</td>
+                    </tr>
+                       <tr>
+                           <th>Rear Vehicle No.</th>
+                           <td>@Model.File.RearVehNo.ToUpper()</td>
+                       </tr>
+                    
+                    <tr>
+                        <th>Vehicle Class</th>
+                           <td>@Model.File.CchClass</td>
+                    </tr>
+                    <tr>
+                           <th>Axle Count</th>
+                           <td>@Model.File.AxleCount</td>
+                    </tr>
+                       <tr>
+                           <th>EventPolicyMsg</th>
+                           <td>@Model.File.EventPolicyMsg</td>
+                       </tr>
+                    
+                    <tr>
+                        <th>Status</th>
+                        <td>
+
+                            <select class="form-select" asp-for="File.NewStatus">
+                                <option value="no-change">no-change</option>
+                                <option value="veh-update">veh-update</option>
+                                <option value="fake">fake</option>
+                                </select>
+                               
+                        </td>
+                    </tr>
+                    
+                   
+                    <tr>
+                        <th>New Vehicle No.</th>
+                        <td class="">
+                            <div class="w-50">
+                                <input class="form-control" asp-for="File.NewVehNo"  />
+                            </div>
+                        </td>
+                    </tr>
+
+
+                </table>
+               
+            </div>
+            <div class="col-md-6">
+                <td class="text-start div-img align-middle">
+                    @if (!string.IsNullOrEmpty(Model.File.FrontCamImg))
+                    {
+                        <a href="@Url.Action("Get", "Image", new { url = Model.File.FrontCamImg, area = "" })" target="_blank">
+                            <img src="@Url.Action("Get", "Image", new { url = Model.File.FrontCamPlateImg, area = "" })"
+                                 style="width:120px;height:60px"
+                                 alt="Front Image" />
+                        </a>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.File.RearCamImg))
+                    {
+                        <a href="@Url.Action("Get", "Image", new { url = Model.File.RearCamImg, area = "" })" target="_blank">
+                            <img src="@Url.Action("Get", "Image", new { url = Model.File.RearCamPlateImg, area = "" })"
+                                 style="width:120px;height:60px"
+                                 alt="Rear Image" />
+
+                        </a>
+                    }
+                </td>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button id="btn_update" type="button" class="btn btn-primary me-2">Update And Next</button>
+            <button type="button" class="btn btn-outline-secondary me-2 close-form">Close</button>
+        </div>
+    }
+    else
+    {
+        <div class="alert-warning">
+            <h2>No Record!</h2>
+            <p class="text-warning">No record left to audit for the last search</p>
+        </div>
+    }
+</form>
+

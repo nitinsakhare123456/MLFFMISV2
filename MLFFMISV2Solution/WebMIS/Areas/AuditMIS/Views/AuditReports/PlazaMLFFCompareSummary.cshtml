@@ -1,0 +1,82 @@
+﻿@{
+    ViewBag.PageTitle = "Reports -> Plaza Data -> Over View Summary";
+    if (ViewBag.Info_UserType == "Admin")
+        Layout = "_Layout";
+    else if (ViewBag.Info_UserType == "Auditor")
+        Layout = "_LayoutAuditor";
+}
+
+<div class="row app_form" id="div_form1">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body mt-0 pt-0" id="form1_data">
+                <partial name="PartialViews/_PlazaMLFFCompareSummary" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row app_form hide" id="div_form2">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <a href="javascript:void(0);" class="btn btn-sm btn-secondary float-end close-form">X</a>
+                <h5 class="text-light pt-1">Plaza Data Details</h5>
+            </div>
+            <div class="card-body mt-0 pt-0" id="form2_data">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section PageJS {
+    <script>
+        $(document).ready(function () {
+            var div_form1 = $('#div_form1');
+            var div_form2 = $('#div_form2');
+
+            $('.app_form').on('click', '.close-form', function () {
+                div_form1.showForm();
+            });
+
+            div_form1.on('click', '#btn_show', function () {
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditReports/PlazaMLFFCompareSummary",
+                    method: "GET",
+                    data: $('#form1').serialize(),
+                    displayID: "form1_data",
+                    callback: function () {
+                        
+                    }
+                });
+            });
+
+            div_form1.on('click', '.lnk_view', function () {
+                var status = $(this).attr('data-status');
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditReports/PlazaMLFFCompareSummaryDetails",
+                    method: "GET",
+                    data: $('#form1').serialize() + '&AuditStatusFilter=' + status,
+                    displayID: "form2_data",
+                    showForm: div_form2,
+                    callback: function () { }
+                });
+
+            });
+            div_form1.on('click', '.lnk_view_all', function () {
+               
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditReports/PlazaMLFFCompareSummaryDetails",
+                    method: "GET",
+                    data: $('#form1').serialize(),
+                    displayID: "form2_data",
+                    showForm: div_form2,
+                    callback: function () { }
+                });
+
+            });
+        });
+    </script>
+}
+

@@ -1,0 +1,80 @@
+﻿@model PostInceptionRFIDVM
+
+<form id="form2" asp-action="Update" asp-controller="Fare" method="post">
+    <input type="hidden" asp-for="PostInceptionId" value="@Model.PostInceptionId" />
+
+    <div class="mb-3">
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light text-center">
+                    <tr class="fw-semibold text-secondary">
+                        <th>Date</th>
+                        <th>Gantry</th>
+                        <th>Lane</th>
+                        <th>Tag Class</th>
+                        <th>Vehicle No</th>
+                        <th>Tag ID</th>
+                        <th>Status</th>
+                        
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                <tr>
+                  
+                    <td>@Model.File.EventDt.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                    <td>@Model.File.GantryName</td>
+                    <td>@Model.File.LaneId</td>
+                    <td>@Model.File.TagClass</td>
+                    <td>@Model.File.ReqTagVehNo</td>
+                        <td>@Model.File.TagId</td>
+                        <td>@Model.File.TagStatus</td>
+                   
+                    
+                   
+                </tr>
+                </tbody>
+                </table>
+                </div>
+    </div>
+    <div class="mb-3">
+        <label>Vehicle No</label>
+         <input asp-for="AnprData.VehicleNo" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Vehicle Class</label>
+        <span asp-validation-for="AnprData.VehicleClass" class="text-danger float-end small"></span>
+        <select asp-for="AnprData.VehicleClass" asp-items="@Model.CCHClassDropDown" data-choices class="form-select">
+            <option value="">Select Vehicle Class</option>
+        </select>
+    </div>
+    <div class="mb-3 hide">
+        <label>Axle Count</label>
+        <input asp-for="AnprData.AxleCount" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Front Camera Image</label>
+        <form id="form_subdoc1" name="form_subdoc1"  enctype="multipart/form-data" method="post">
+            <input id="front_cam_url" name="front_cam_url" type="file" size="1" class="form-control" />
+        </form>
+        <input type="hidden" asp-for="AnprData.FrontCamImg" />
+
+    </div>
+
+    <div class="mb-3">
+        <label>Back Camera Image</label>
+        <form id="form_subdoc2" name="form_subdoc2"  enctype="multipart/form-data" method="post">
+            <input id="back_cam_url" name="back_cam_url" type="file" size="1" class="form-control" />
+        </form>
+        <input type="hidden" asp-for="AnprData.BackCamImg" />
+
+    </div>
+
+    
+    <div class="mt-4">
+        <button id="btn_update" type="button" class="btn btn-primary me-2">Update</button>
+        <button type="button" class="btn btn-outline-secondary me-2 close-form">Close</button>
+    </div>
+
+</form>
+
+

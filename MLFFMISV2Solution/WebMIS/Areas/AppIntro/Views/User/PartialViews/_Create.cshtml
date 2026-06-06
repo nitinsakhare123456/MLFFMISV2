@@ -1,0 +1,62 @@
+﻿@using DataAndModels.AppData
+@using DataAndModels.DataModels.User.VM
+@using System.Data
+@model UserVM
+
+<form id="form2" asp-action="Create" asp-controller="Workstation" method="post">
+    <div class="mb-3">
+        <label asp-for="File.GroupId"></label>
+        <span asp-validation-for="File.GroupId" class="text-danger float-end small"></span>
+        <select asp-for="File.GroupId" asp-items="@Model.GroupDropdown" data-choices class="form-select">
+            <option value="">Select Group</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="File.Name"></label>
+        <span asp-validation-for="File.Name" class="text-danger float-end small"></span>
+        <input type="text" asp-for="File.Name" class="form-control" />
+    </div>
+
+    <div class="mb-3 hide">
+        <label asp-for="File.Id"></label>
+      <span asp-validation-for="File.Id" class="text-danger float-end small"></span> 
+        <input type="text" asp-for="File.Id" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="File.Gender"></label>
+        <span asp-validation-for="File.Gender" class="text-danger float-end small"></span>
+        <select asp-for="File.Gender" data-choices class="form-select">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="File.Mobile"></label>
+    @*     <span asp-validation-for="File.Mobile" class="text-danger float-end small"></span> *@
+        <input type="text" asp-for="File.Mobile" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="File.Email"></label>
+      @*   <span asp-validation-for="File.Email" class="text-danger float-end small"></span> *@
+        <input type="text" asp-for="File.Email" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="File.Username"></label>
+        <span asp-validation-for="File.Username" class="text-danger float-end small"></span>
+        <input type="text" asp-for="File.Username" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="File.Password"></label>
+        <span asp-validation-for="File.Password" class="text-danger float-end small">Password length should be 6 with one special character and one uppercase letter</span>
+        <input type="text" asp-for="File.Password" class="form-control" />
+    </div>
+    <div class="mt-4">
+        <button id="btn_save" type="button" class="btn btn-primary me-2">Save Record</button>
+        <button type="button" class="btn btn-outline-secondary me-2 close-form">Close</button>
+    </div>
+</form>

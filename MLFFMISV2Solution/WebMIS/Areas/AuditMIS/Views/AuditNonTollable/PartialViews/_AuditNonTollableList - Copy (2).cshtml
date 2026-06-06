@@ -1,0 +1,156 @@
+﻿@using DataAndModels.AppData
+@using DataAndModels.DataModels.AuditAnpr.VM
+@model AuditAnprVM
+
+<form id="form1" class="mb-4">
+
+    <input type="hidden" asp-for="IsPostBack" value="true" />
+    <input type="hidden" asp-for="UserKey" value="@Model.UserKey" />
+
+    @{
+        var from_dt = Model.FromDateFilter.ToString("dd-MMM-yyyy HH:mm");
+        var to_dt = Model.ToDateFilter.ToString("dd-MMM-yyyy HH:mm");
+    }
+
+    <!-- ================= FILTER SECTION ================= -->
+    <div class="row mb-4 p-4 rounded border bg-light">
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">From Date</label>
+            <input type="text"
+                   asp-for="FromDateFilter"
+                   value="@from_dt"
+                   class="form-control rounded-3 flatpickr" />
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">To Date</label>
+            <input type="text"
+                   asp-for="ToDateFilter" value="@to_dt"
+                   class="form-control rounded-3 flatpickr" />
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <label class="form-label text-muted small fw-semibold">Gantry</label>
+            <select asp-for="GantryFilter"
+                    asp-items="@Model.GantryDropDown"
+                    class="form-select rounded-3">
+            </select>
+        </div>
+
+      
+
+        <div class="col-md-3 d-flex align-items-end mb-3">
+            <button id="btn_show"
+                    type="button"
+                    class="btn btn-primary w-100 rounded-3 fw-semibold shadow-sm">
+                 Search Records
+            </button>
+        </div>
+
+    </div>
+    <!-- ================= FILTER SECTION END ================= -->
+    <!-- ================= DATA SECTION ================= -->
+    <div class="row rounded border">
+        <div class="col-md-12 mb-3 mt-3">
+
+            @if (Model == null || Model.FolderList == null)
+            {
+                @Html.Raw(FormWork.NoRecordFoundUI())
+            }
+            else if (!Model.FolderList.Any())
+            {
+                @Html.Raw(FormWork.NoRecordFoundUI())
+            }
+            else
+            {
+                <div class="row mb-3 align-items-stretch">
+                    @for (int i = 0; i < Model.FolderList.Count; i++)
+                    {
+                        if (i % 2 == 0 && i > 0)
+                        {
+                            <br />
+                        }
+
+                        <div class="col-md-6" style="border: solid 1px silver;">
+                            <div class="box">
+                            <input type="hidden" asp-for="FolderList[i].InceptionId" />
+                            <input type="hidden" asp-for="FolderList[i].Gantry" />
+                            <input type="checkbox" asp-for="FolderList[i].IsSelected" class="checkbox" />
+                            <label asp-for="FolderList[i].IsSelected" class="labelforbox"> Select</label>
+                            <a href="javascript:void(0);"
+                                data-inceptionid="@Model.FolderList[i].InceptionId"
+                                data-gantry="@Model.FolderList[i].Gantry"
+                                class="btn btn-danger btn-sm py-0 px-3 lnk_view" style="float:right;">Change Class</a>
+
+                            <br /><b>VRN : <span style="color:red;">@Model.FolderList[i].FrontVehNO</span></b>
+                            <br /><b>Class :</b> @Model.FolderList[i].CchClass &nbsp;&nbsp;&nbsp;<b>Axle Count :</b> @Model.FolderList[i].AxleCount
+                            <br /><b>Timestamp :</b> @Model.FolderList[i].EventDt.ToString("dd-MMM-yyyy HH:mm:ss")
+                            <br /><b>Lane :</b> @Model.FolderList[i].LaneId
+
+                            <div class="row">
+                                <div class="col-md-6 text-center" style="margin-top:auto;">
+                                    @if (!string.IsNullOrEmpty(Model.FolderList[i].FrontCamPlateImg))
+                                    {
+                                        <img src="@Url.Action("Get", "Image", new { url = Model.FolderList[i].FrontCamPlateImg, area = "" })" alt="Front Plate" />
+                                    }
+                                </div>
+                                    <div class="col-md-6 text-center" style="margin-top:auto;">
+                                    @if (!string.IsNullOrEmpty(Model.FolderList[i].RearCamPlateImg))
+                                    {
+                                        <img src="@Url.Action("Get", "Image", new { url = Model.FolderList[i].RearCamPlateImg, area = "" })" alt="Rear Plate" />
+                                    }
+                                </div>
+                                    <div class="col-md-6 text-center" style="margin-top:auto;">
+                                    @if (!string.IsNullOrEmpty(Model.FolderList[i].FrontCamImg))
+                                    {
+                                        <a href="@Url.Action("Get", "Image", new { url = Model.FolderList[i].FrontCamImg, area = "" })" target="_blank">
+                                            <img src="@Url.Action("Get", "Image", new { url = Model.FolderList[i].FrontCamImg, area = "" })"
+                                                 style="width: 100%; height: 100%; object-fit: contain;"
+                                                    alt="Front Image" />
+                                        </a>
+                                    }
+                                </div>
+                                    <div class="col-md-6 text-center" style="margin-top:auto;">
+                                    @if (!string.IsNullOrEmpty(Model.FolderList[i].RearCamImg))
+                                    {
+                                        <a href="@Url.Action("Get", "Image", new { url = Model.FolderList[i].RearCamImg, area = "" })" target="_blank">
+                                            <img src="@Url.Action("Get", "Image", new { url = Model.FolderList[i].RearCamImg, area = "" })"
+                                                 style="width: 100%; height: 100%; object-fit: contain;"
+                                                    alt="Rear Image" />
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <hr />
+                <div class="row">
+                    <div class="col-md-6">
+                        <button id="schkall" type="button" class="btn btn-warning px-4 mr-8">
+                            Select All
+                        </button>
+                    </div>
+
+                    <div class="col-md-6 justify-content-end d-flex gap-2">
+                        <button id="btn_update_nontollable" type="button" class="btn btn-primary px-4 mr-8">
+                            Mark As NON-TOLLABLE
+                        </button>
+                        &nbsp;
+                        <button id="btn_update_fake" type="button" class="btn btn-danger px-4">
+                            Mark As FAKE
+                        </button>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+    <!-- ================= DATA SECTION END ================= -->
+</form>
+
+

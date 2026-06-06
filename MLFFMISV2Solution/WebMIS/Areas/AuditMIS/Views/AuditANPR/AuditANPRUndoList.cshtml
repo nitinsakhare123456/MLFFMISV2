@@ -1,0 +1,67 @@
+﻿@{
+    ViewBag.PageTitle = "Audit MIS-> ANPR -> UNDO";
+    if (ViewBag.Info_UserType == "Admin")
+        Layout = "_Layout";
+    else if (ViewBag.Info_UserType == "Auditor")
+        Layout = "_LayoutAuditor";
+}
+
+<div class="row app_form" id="div_form1">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body mt-0 pt-0" id="form1_data">
+                <partial name="PartialViews/_AuditANPRUndoList" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section PageJS {
+
+    <script>
+        $(document).ready(function () {
+            var div_form1 = $('#div_form1');
+
+            function showData() {
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/AuditANPRUndoList",
+                    method: "GET",
+                    data: $('#form1').serialize(),
+                    displayID: "form1_data",
+                    callback: function () {
+                    }
+                });
+            }
+            div_form1.on('click', '#btn_show', showData);
+
+            //-- mark as Undo Audit
+            div_form1.on('click', "a[id^='undoaudit_']", function () {
+                if (!confirm("Are you sure you want to undo this record.")) return;
+                var ids = $(this).attr('id').replace('undoaudit_', '');
+                
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/AuditANPR_Undo",
+                    method: "POST",
+                    data: {
+                        "Data_Ids": ids + ';'
+                    },
+                    successMsg: "Record updated successfully",
+                    callback: function () {
+                        showData();
+                    }
+                });
+            });
+
+
+            $(document).on("click", ".openImageModal", function () {
+                var imgUrl = $(this).data("img");
+                $("#modalImage").attr("src", imgUrl);
+                var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+                modal.show();
+            });
+
+        });
+
+    </script>
+}
+

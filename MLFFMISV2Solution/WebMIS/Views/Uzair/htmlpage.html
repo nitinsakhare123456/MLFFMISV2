@@ -1,0 +1,869 @@
+﻿<html lang="en">
+<head>
+
+    <meta charset="utf-8">
+    <title>Audit MIS-&gt; ANPR -&gt; List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="/assets/images/favicon.ico">
+
+    <!-- plugin css -->
+    <link href="/assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css" rel="stylesheet" type="text/css">
+    <!-- preloader css -->
+    <!-- Bootstrap Css -->
+    <link href="/assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css">
+    <!-- Icons Css -->
+    <link href="/assets/css/icons.min.css" rel="stylesheet" type="text/css">
+
+
+    <!-- datepicker css -->
+    <link rel="stylesheet" href="/assets/libs/flatpickr/flatpickr.min.css">
+
+    <!-- App Css-->
+    <link href="/assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css">
+    <link href="/assets/system/custom.css" rel="stylesheet" type="text/css">
+
+    <link href="/assets/libs/sweetalert2/sweetalert2.min.css?v=1BEQlR9jwtuILJJZtvxjP54cEQx7NV-xiRJJMZo9Vn8" rel="stylesheet" type="text/css">
+    <!-- Toastr Css-->
+    <link href="/assets/system/toastr/toastr.min.css" rel="stylesheet">
+
+
+
+
+</head>
+
+<body data-layout-scrollable="true" data-layout="horizontal" data-layout-size="boxed-xx" class="pace-running" data-sidebar-size="sm">
+    <div class="pace pace-active">
+        <div class="pace-progress" data-progress-text="99%" data-progress="99" style="transform: translate3d(100%, 0px, 0px);">
+            <div class="pace-progress-inner"></div>
+        </div>
+        <div class="pace-activity"></div>
+    </div>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <header id="page-topbar">
+            <div class="navbar-header">
+                <div class="d-flex">
+
+                    <!-- LOGO -->
+                    <div class="navbar-brand-box">
+                        <a href="index.html" class="logo logo-dark">
+                            <span class="logo-sm">
+                                <img src="/assets/images/logo-sm.svg" alt="" height="24">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="/assets/images/logo-sm.svg" alt="" height="24">
+                                <span class="logo-txt">MLFF</span>
+                            </span>
+                        </a>
+
+                        <a href="index.html" class="logo logo-light">
+                            <span class="logo-sm">
+                                <img src="/assets/images/logo-sm.svg" alt="" height="24">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="/assets/images/logo-sm.svg" alt="" height="24">
+                                <span class="logo-txt">Minia</span>
+                            </span>
+                        </a>
+                    </div>
+
+                    <!-- Mobile menu toggle -->
+                    <button type="button" class="btn btn-sm px-3 font-size-16 d-lg-none header-item" data-bs-toggle="collapse" data-bs-target="#topnav-menu-content">
+                        <i class="fa fa-fw fa-bars"></i>
+                    </button>
+
+                    <!-- Search -->
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="d-flex align-items-center">
+
+                    <!-- DARK/LIGHT MODE -->
+                    <div class="dropdown d-none d-sm-inline-block">
+                        <button type="button" class="btn header-item" id="mode-setting-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon icon-lg layout-mode-dark"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun icon-lg layout-mode-light"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        </button>
+                    </div>
+
+
+
+                    <!-- USER -->
+                    <div class="dropdown d-inline-block ms-2">
+                        <button type="button" class="btn header-item bg-light-subtle border-start border-end" data-bs-toggle="dropdown">
+                            <img class="rounded-circle header-profile-user" src="/assets/images/users/avatar-9.jpg">
+                            <span class="d-none d-xl-inline-block ms-1 fw-medium">
+                                Administrator
+                            </span>
+                            <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
+                        </button>
+
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a class="dropdown-item" href="#">
+                                <i class="mdi mdi-face-man me-1"></i> Profile
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="mdi mdi-lock me-1"></i> Lock screen
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#">
+                                <i class="mdi mdi-logout me-1"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+
+        <div class="topnav">
+            <div class="container-fluid">
+                <nav class="navbar navbar-light navbar-expand-lg topnav-menu active">
+
+                    <div class="collapse navbar-collapse active" id="topnav-menu-content">
+                        <ul class="navbar-nav active">
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle arrow-none" href="index.html" id="topnav-dashboard" role="button">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span data-key="t-dashboards">Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-bar-chart-2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                    <span>Audit</span>
+                                    <div class="arrow-down"></div>
+                                </a>
+
+                                <div class="dropdown-menu active" aria-labelledby="topnav-mlffmis">
+                                    <div class="dropdown active">
+                                        <a class="dropdown-item" href="/AuditMIS/PairRFID/MissingAnprList">
+                                            Missing ANPR
+                                        </a>
+                                        <a class="dropdown-item active" href="/AuditMIS/AuditTxn/List">
+                                            Audit ANPR
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-mlffmis" role="button">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-bar-chart-2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                    <span>MLFF MIS Reports</span>
+                                    <div class="arrow-down"></div>
+                                </a>
+
+                                <div class="dropdown-menu" aria-labelledby="topnav-mlffmis">
+
+                                    <!-- Inception MIS -->
+                                    <div class="dropdown">
+                                        <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-inception" role="button">
+                                            <span>Inception MIS</span>
+                                            <div class="arrow-down"></div>
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="topnav-inception">
+                                            <a class="dropdown-item" href="/InceptionMIS/ANPR/Summary">
+                                                Inception ANPR Report
+                                            </a>
+                                            <a class="dropdown-item" href="/InceptionMIS/RFID/Summary">
+                                                Inception RFID Report
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Paired MIS -->
+                                    <div class="dropdown">
+                                        <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-paired" role="button">
+                                            <span>Paired MIS</span>
+                                            <div class="arrow-down"></div>
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="topnav-paired">
+                                            <a class="dropdown-item" href="/PairedMIS/Paired/List">
+                                                Paired MIS Report
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Post Inception MIS -->
+                                    <div class="dropdown">
+                                        <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-postinception" role="button">
+                                            <span>Post Inception MIS</span>
+                                            <div class="arrow-down"></div>
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="topnav-postinception">
+                                            <a class="dropdown-item" href="/PostInceptionMIS/PostInceptionANPR/List">
+                                                Post Inception ANPR
+                                            </a>
+                                            <a class="dropdown-item" href="/PostInceptionMIS/PostInceptionRFID/List">
+                                                Post Inception RFID
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Missing MIS -->
+                                    <div class="dropdown">
+                                        <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-missing" role="button">
+                                            <span>Post Inception Missing MIS</span>
+                                            <div class="arrow-down"></div>
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="topnav-missing">
+                                            <a class="dropdown-item" href="/PostIncpMissingMIS/PostIncpMissingANPR/List">
+                                                Missing ANPR
+                                            </a>
+                                            <a class="dropdown-item" href="/PostIncpMissingMIS/PostIncpMissingRFID/List">
+                                                Missing RFID
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- UnPaired MIS -->
+                                    <div class="dropdown">
+                                        <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-unpaired" role="button">
+                                            <span>UnPaired MIS</span>
+                                            <div class="arrow-down"></div>
+                                        </a>
+                                        <div class="dropdown-menu" aria-labelledby="topnav-unpaired">
+                                            <a class="dropdown-item" href="/UnPairedMIS/UnPairedANPR/List">
+                                                UnPaired ANPR
+                                            </a>
+                                            <a class="dropdown-item" href="/UnPairedMIS/UnPairedRFID/List">
+                                                UnPaired RFID
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Traffic Count Summary -->
+                                    <!-- Traffic MIS  -->
+
+                                </div>
+                            </li>
+
+
+
+
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                                <h4 class="mb-sm-0 font-size-18">Audit MIS-&gt; ANPR -&gt; List</h4>
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end page title -->
+
+
+
+                    <div class="row app_form hide" id="div_form2">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <a href="javascript:void(0);" class="btn btn-sm btn-secondary float-end close-form">X</a>
+                                    <h5 class="text-light pt-1">Pair RFID</h5>
+                                </div>
+                                <div class="card-body mt-0 pt-0" id="form2_data">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row app_form" id="div_form1">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body mt-0 pt-0" id="form1_data">
+
+                                    <div class="row app_form hide" id="div_form2">
+                                        <div class="col-md-12">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <a href="javascript:void(0);" class="btn btn-sm btn-secondary float-end close-form">X</a>
+                                                    <h5 class="text-light pt-1">Pair RFID</h5>
+                                                </div>
+                                                <div class="card-body mt-0 pt-0" id="form2_data">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row app_form" id="div_form1">
+                                        <div class="col-md-12">
+                                            <div class="card">
+                                                <div class="card-body mt-0 pt-0" id="form1_data">
+
+                                                    <form id="form1" method="post" class="mb-4" action="/AuditMIS/AuditAnpr/ExportExcelList" autocomplete="off">
+
+                                                        <input type="hidden" value="true" data-val="true" data-val-required="The IsPostBack field is required." id="IsPostBack" name="IsPostBack" list="autocompleteOff" autocomplete="off">
+                                                        <input type="hidden" value="" id="UserKey" name="UserKey" list="autocompleteOff" autocomplete="off">
+
+
+                                                        <!-- ================= FILTER SECTION ================= -->
+                                                        <div class="row mb-4 p-4 rounded border bg-light">
+
+                                                            <div class="col-md-3 mb-3">
+                                                                <label class="form-label text-muted small fw-semibold">From Date</label>
+                                                                <input type="text" value="13-Jan-2026 18:50" class="form-control rounded-3 flatpickr flatpickr-input" data-val="true" data-val-required="The FromDateFilter field is required." id="FromDateFilter" name="FromDateFilter" readonly="readonly" list="autocompleteOff" autocomplete="off">
+                                                            </div>
+
+                                                            <div class="col-md-3 mb-3">
+                                                                <label class="form-label text-muted small fw-semibold">To Date</label>
+                                                                <input type="text" class="form-control rounded-3 flatpickr flatpickr-input" data-val="true" data-val-required="The ToDateFilter field is required." id="ToDateFilter" name="ToDateFilter" value="16-Jan-2026 00:00" readonly="readonly" list="autocompleteOff" autocomplete="off">
+                                                            </div>
+
+                                                            <div class="col-md-3 mb-3">
+                                                                <label class="form-label text-muted small fw-semibold">Gantry</label>
+                                                                <select class="form-select rounded-3" data-val="true" data-val-required="The GantryFilter field is required." id="GantryFilter" name="GantryFilter">
+                                                                    <option selected="selected" value="1">Gantry-01</option>
+                                                                    <option value="2">Gantry-02</option>
+                                                                    <option value="3">Gantry-03</option>
+                                                                    <option value="4">Gantry-04</option>
+                                                                </select>
+                                                            </div>
+
+                                                            <div class="col-md-3 mb-3">
+                                                                <label class="form-label text-muted small fw-semibold">Lane</label>
+                                                                <select class="form-select rounded-3" id="LaneIDFilter" name="LaneIDFilter">
+                                                                    <option value="" selected="selected">All Lanes</option>
+                                                                    <option value="1">Lane-01</option>
+                                                                    <option value="2">Lane-02</option>
+                                                                    <option value="3">Lane-03</option>
+                                                                </select>
+                                                            </div>
+
+                                                            <div class="col-md-3 mb-3">
+                                                                <label class="form-label text-muted small fw-semibold">AVC Class</label>
+                                                                <select class="form-select rounded-3" id="CCHClassFilter" name="CCHClassFilter">
+                                                                    <option value="" selected="selected">All AVC Classes</option>
+                                                                    <option value="1">Car/Jeep/Van</option>
+                                                                    <option value="2">LCV/Mini Bus</option>
+                                                                    <option value="3">Bus/Truck</option>
+                                                                    <option value="4">Truck 3-Axles</option>
+                                                                    <option value="5">MAV 4-6 Axles</option>
+                                                                    <option value="6">Oversized&nbsp;Vehicle</option>
+                                                                    <option value="7">Two Wheeler/Auto</option>
+                                                                    <option value="8">Tractor</option>
+                                                                </select>
+                                                            </div>
+
+                                                            <div class="col-md-3 mb-3">
+                                                                <label class="form-label text-muted small fw-semibold">Veh No</label>
+                                                                <input type="text" class="form-control rounded-3" id="VehNoFilter" name="VehNoFilter" value="" list="autocompleteOff" autocomplete="off">
+                                                            </div>
+
+                                                            <div class="col-md-3 d-flex align-items-end mb-3">
+                                                                <button id="btn_show" type="button" class="btn btn-primary w-100 rounded-3 fw-semibold shadow-sm">
+                                                                    Search Records
+                                                                </button>
+                                                            </div>
+
+                                                        </div>
+                                                        <!-- ================= FILTER SECTION END ================= -->
+
+                                                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8Lg1iUOSq-dIuc1X9q1xVdBVM4cuA7ZgohcApzmkFEM_wt07P2DGRWPqBoqueugwngjjEAzmbwtym6uWAgJ5e9uEFdK7M6jxvE4c8cPoBXFf8-Ql_k0VsJo09cww_crBS9GxIVeoETujN1eBa6wN9GU" list="autocompleteOff" autocomplete="off">
+                                                    </form>
+
+                                                    <!-- ================= DATA SECTION ================= -->
+                                                    <div class="row rounded border">
+                                                        <div class="col-md-12 mb-3 mt-3">
+
+                                                            <div class="table-responsive">
+                                                                <table class="table table-sm table-hover align-middle mb-0">
+
+                                                                    <thead class="table-light text-center">
+                                                                        <tr class="fw-semibold text-secondary">
+                                                                            <th>#</th>
+                                                                            <th>Date</th>
+                                                                            <th>Gantry</th>
+                                                                            <th>Lane</th>
+                                                                            <th>AVC Class</th>
+                                                                            <th>Veh No</th>
+                                                                            <th>Axle Count</th>
+                                                                            <th>Front Cam Img</th>
+                                                                            <th>Rear Cam Img</th>
+                                                                            <th>&nbsp;</th>
+                                                                        </tr>
+                                                                    </thead>
+
+                                                                    <tbody class="text-center">
+                                                                        <tr>
+                                                                            <td>1</td>
+                                                                            <td>14-Jan-2026 17:28:30</td>
+                                                                            <td>1</td>
+                                                                            <td>1</td>
+                                                                            <td>truck</td>
+                                                                            <td>
+                                                                                RJ01GC6225
+                                                                            </td>
+                                                                            <td>2</td>
+
+                                                                            <td>
+                                                                            </td>
+
+                                                                            <td>
+                                                                            </td>
+
+                                                                            <td>
+                                                                                <a href="javascript:void(0);" data-inceptionid="2601141731243839038" data-gantry="1" class="btn btn-outline-primary btn-sm py-0 px-3 lnk_view mb-2">
+                                                                                    View
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>2</td>
+                                                                            <td>14-Jan-2026 17:28:38</td>
+                                                                            <td>1</td>
+                                                                            <td>1</td>
+                                                                            <td>car</td>
+                                                                            <td>
+                                                                                DL4CBD3970
+                                                                            </td>
+                                                                            <td>2</td>
+
+                                                                            <td>
+                                                                            </td>
+
+                                                                            <td>
+                                                                            </td>
+
+                                                                            <td>
+                                                                                <a href="javascript:void(0);" data-inceptionid="2601141731243837757" data-gantry="1" class="btn btn-outline-primary btn-sm py-0 px-3 lnk_view mb-2">
+                                                                                    View
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>3</td>
+                                                                            <td>14-Jan-2026 17:28:44</td>
+                                                                            <td>1</td>
+                                                                            <td>1</td>
+                                                                            <td>truck</td>
+                                                                            <td>
+                                                                                RJ52GA5824
+                                                                            </td>
+                                                                            <td>2</td>
+
+                                                                            <td>
+                                                                            </td>
+
+                                                                            <td>
+                                                                            </td>
+
+                                                                            <td>
+                                                                                <a href="javascript:void(0);" data-inceptionid="2601141731242509192" data-gantry="1" class="btn btn-outline-primary btn-sm py-0 px-3 lnk_view mb-2">
+                                                                                    View
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>4</td>
+                                                                            <td>14-Jan-2026 17:29:03</td>
+                                                                            <td>1</td>
+                                                                            <td>1</td>
+                                                                            <td>car</td>
+                                                                            <td>
+                                                                                25BH6491P
+                                                                            </td>
+                                                                            <td>2</td>
+
+                                                                            <td>
+                                                                            </td>
+
+                                                                            <td>
+                                                                            </td>
+
+                                                                            <td>
+                                                                                <a href="javascript:void(0);" data-inceptionid="2601141731242607696" data-gantry="1" class="btn btn-outline-primary btn-sm py-0 px-3 lnk_view mb-2">
+                                                                                    View
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>5</td>
+                                                                            <td>14-Jan-2026 17:29:20</td>
+                                                                            <td>1</td>
+                                                                            <td>1</td>
+                                                                            <td>truck</td>
+                                                                            <td>
+                                                                                NL01722
+                                                                            </td>
+                                                                            <td>2</td>
+
+                                                                            <td>
+                                                                            </td>
+
+                                                                            <td>
+                                                                            </td>
+
+                                                                            <td>
+                                                                                <a href="javascript:void(0);" data-inceptionid="2601141731242639189" data-gantry="1" class="btn btn-outline-primary btn-sm py-0 px-3 lnk_view mb-2">
+                                                                                    View
+                                                                                </a>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+
+                                                                </table>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                    <!-- ================= DATA SECTION END ================= -->
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            2026 © MLFF
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-sm-end d-none d-sm-block">
+                                Powered by Tecsidel
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+    <!-- Right Sidebar -->
+    <div class="right-bar">
+        <div data-simplebar="init" class="h-100 simplebar-scrollable-y">
+            <div class="simplebar-wrapper" style="margin: 0px;">
+                <div class="simplebar-height-auto-observer-wrapper"><div class="simplebar-height-auto-observer"></div></div><div class="simplebar-mask">
+                    <div class="simplebar-offset" style="right: 0px; bottom: 0px;">
+                        <div class="simplebar-content-wrapper" tabindex="0" role="region" aria-label="scrollable content" style="height: 100%; overflow: hidden scroll;">
+                            <div class="simplebar-content" style="padding: 0px;">
+                                <div class="rightbar-title d-flex align-items-center p-3">
+
+                                    <h5 class="m-0 me-2">Theme Customizer</h5>
+
+                                    <a href="javascript:void(0);" class="right-bar-toggle ms-auto">
+                                        <i class="mdi mdi-close noti-icon"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Settings -->
+                                <hr class="m-0">
+
+                                <div class="p-4">
+                                    <h6 class="mb-3">Layout</h6>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="layout" id="layout-vertical" value="vertical" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="layout-vertical">Vertical</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="layout" id="layout-horizontal" value="horizontal" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="layout-horizontal">Horizontal</label>
+                                    </div>
+
+                                    <h6 class="mt-4 mb-3 pt-2">Layout Mode</h6>
+
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="layout-mode" id="layout-mode-light" value="light" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="layout-mode-light">Light</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="layout-mode" id="layout-mode-dark" value="dark" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="layout-mode-dark">Dark</label>
+                                    </div>
+
+                                    <h6 class="mt-4 mb-3 pt-2">Layout Width</h6>
+
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="layout-width" id="layout-width-fuild" value="fuild" onchange="document.body.setAttribute('data-layout-size', 'fluid')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="layout-width-fuild">Fluid</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="layout-width" id="layout-width-boxed" value="boxed" onchange="document.body.setAttribute('data-layout-size', 'boxed')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="layout-width-boxed">Boxed</label>
+                                    </div>
+
+                                    <h6 class="mt-4 mb-3 pt-2">Layout Position</h6>
+
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="layout-position" id="layout-position-fixed" value="fixed" onchange="document.body.setAttribute('data-layout-scrollable', 'false')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="layout-position-fixed">Fixed</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="layout-position" id="layout-position-scrollable" value="scrollable" onchange="document.body.setAttribute('data-layout-scrollable', 'true')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="layout-position-scrollable">Scrollable</label>
+                                    </div>
+
+                                    <h6 class="mt-4 mb-3 pt-2">Topbar Color</h6>
+
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="topbar-color" id="topbar-color-light" value="light" onchange="document.body.setAttribute('data-topbar', 'light')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="topbar-color-light">Light</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="topbar-color" id="topbar-color-dark" value="dark" onchange="document.body.setAttribute('data-topbar', 'dark')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="topbar-color-dark">Dark</label>
+                                    </div>
+
+                                    <h6 class="mt-4 mb-3 pt-2 sidebar-setting" style="display: none;">Sidebar Size</h6>
+
+                                    <div class="form-check sidebar-setting" style="display: none;">
+                                        <input class="form-check-input" type="radio" name="sidebar-size" id="sidebar-size-default" value="default" onchange="document.body.setAttribute('data-sidebar-size', 'lg')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="sidebar-size-default">Default</label>
+                                    </div>
+                                    <div class="form-check sidebar-setting" style="display: none;">
+                                        <input class="form-check-input" type="radio" name="sidebar-size" id="sidebar-size-compact" value="compact" onchange="document.body.setAttribute('data-sidebar-size', 'md')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="sidebar-size-compact">Compact</label>
+                                    </div>
+                                    <div class="form-check sidebar-setting" style="display: none;">
+                                        <input class="form-check-input" type="radio" name="sidebar-size" id="sidebar-size-small" value="small" onchange="document.body.setAttribute('data-sidebar-size', 'sm')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="sidebar-size-small">Small (Icon View)</label>
+                                    </div>
+
+                                    <h6 class="mt-4 mb-3 pt-2 sidebar-setting" style="display: none;">Sidebar Color</h6>
+
+                                    <div class="form-check sidebar-setting" style="display: none;">
+                                        <input class="form-check-input" type="radio" name="sidebar-color" id="sidebar-color-light" value="light" onchange="document.body.setAttribute('data-sidebar', 'light')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="sidebar-color-light">Light</label>
+                                    </div>
+                                    <div class="form-check sidebar-setting" style="display: none;">
+                                        <input class="form-check-input" type="radio" name="sidebar-color" id="sidebar-color-dark" value="dark" onchange="document.body.setAttribute('data-sidebar', 'dark')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="sidebar-color-dark">Dark</label>
+                                    </div>
+                                    <div class="form-check sidebar-setting" style="display: none;">
+                                        <input class="form-check-input" type="radio" name="sidebar-color" id="sidebar-color-brand" value="brand" onchange="document.body.setAttribute('data-sidebar', 'brand')" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="sidebar-color-brand">Brand</label>
+                                    </div>
+
+                                    <h6 class="mt-4 mb-3 pt-2">Direction</h6>
+
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="layout-direction" id="layout-direction-ltr" value="ltr" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="layout-direction-ltr">LTR</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="layout-direction" id="layout-direction-rtl" value="rtl" list="autocompleteOff" autocomplete="off">
+                                        <label class="form-check-label" for="layout-direction-rtl">RTL</label>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div><div class="simplebar-placeholder" style="width: 300px; height: 588px;"></div>
+            </div><div class="simplebar-track simplebar-horizontal" style="visibility: hidden;"><div class="simplebar-scrollbar" style="width: 0px; display: none;"></div></div><div class="simplebar-track simplebar-vertical" style="visibility: visible;"><div class="simplebar-scrollbar" style="height: 207px; display: block; transform: translate3d(0px, 0px, 0px);"></div></div>
+        </div> <!-- end slimscroll-menu-->
+    </div>
+    <!-- /Right-bar -->
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+    <!-- JAVASCRIPT -->
+    <script src="/assets/libs/jquery/jquery-3.6.0.min.js"></script>
+    <script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/libs/metismenu/metisMenu.min.js"></script>
+    <script src="/assets/libs/simplebar/simplebar.min.js"></script>
+    <script src="/assets/libs/node-waves/waves.min.js"></script>
+    <script src="/assets/libs/feather-icons/feather.min.js"></script>
+    <!-- pace js -->
+    <script src="/assets/libs/pace-js/pace.min.js"></script>
+
+    <!-- datepicker js -->
+    <script src="/assets/libs/flatpickr/flatpickr.min.js"></script>
+
+    <!-- apexcharts -->
+    <script src="/assets/libs/apexcharts/apexcharts.min.js"></script>
+
+    <!-- Plugins js-->
+    <script src="/assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.min.js"></script>
+    <script src="/assets/libs/admin-resources/jquery.vectormap/maps/jquery-jvectormap-world-mill-en.js"></script>
+    <!-- dashboard init -->
+    <script src="/assets/js/pages/dashboard.init.js"></script>
+
+
+    <script src="/assets/js/app.js"></script>
+
+    <script src="/assets/CalendarControl.js" type="text/javascript"></script>
+    <script src="/assets/libs/sweetalert2/sweetalert2.min.js"></script>
+
+    <!-- Toastr js -->
+    <script src="/assets/system/toastr/toastr.min.js"></script>
+    <!-- System -->
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/assets/system/support.js?v=GHEllDsx1ZGKl8ZMlVhwQMheMuXj5XinOav73Dskjms"></script><div class="flatpickr-calendar hasTime animate arrowTop arrowLeft" tabindex="-1" style="top: 287.969px; left: 169.531px; right: auto;">
+        <div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path></svg></span><div class="flatpickr-month"><div class="flatpickr-current-month"><select class="flatpickr-monthDropdown-months" aria-label="Month" tabindex="-1"><option class="flatpickr-monthDropdown-month" value="0" tabindex="-1">January</option><option class="flatpickr-monthDropdown-month" value="1" tabindex="-1">February</option><option class="flatpickr-monthDropdown-month" value="2" tabindex="-1">March</option><option class="flatpickr-monthDropdown-month" value="3" tabindex="-1">April</option><option class="flatpickr-monthDropdown-month" value="4" tabindex="-1">May</option><option class="flatpickr-monthDropdown-month" value="5" tabindex="-1">June</option><option class="flatpickr-monthDropdown-month" value="6" tabindex="-1">July</option><option class="flatpickr-monthDropdown-month" value="7" tabindex="-1">August</option><option class="flatpickr-monthDropdown-month" value="8" tabindex="-1">September</option><option class="flatpickr-monthDropdown-month" value="9" tabindex="-1">October</option><option class="flatpickr-monthDropdown-month" value="10" tabindex="-1">November</option><option class="flatpickr-monthDropdown-month" value="11" tabindex="-1">December</option></select><div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1" aria-label="Year" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path></svg></span></div><div class="flatpickr-innerContainer">
+            <div class="flatpickr-rContainer">
+                <div class="flatpickr-weekdays">
+                    <div class="flatpickr-weekdaycontainer">
+                        <span class="flatpickr-weekday">
+                            Sun
+                        </span><span class="flatpickr-weekday">Mon</span><span class="flatpickr-weekday">Tue</span><span class="flatpickr-weekday">Wed</span><span class="flatpickr-weekday">Thu</span><span class="flatpickr-weekday">Fri</span><span class="flatpickr-weekday">
+                            Sat
+                        </span>
+                    </div>
+                </div><div class="flatpickr-days" tabindex="-1"><div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="December 28, 2025" tabindex="-1">28</span><span class="flatpickr-day prevMonthDay" aria-label="December 29, 2025" tabindex="-1">29</span><span class="flatpickr-day prevMonthDay" aria-label="December 30, 2025" tabindex="-1">30</span><span class="flatpickr-day prevMonthDay" aria-label="December 31, 2025" tabindex="-1">31</span><span class="flatpickr-day" aria-label="January 1, 2026" tabindex="-1">1</span><span class="flatpickr-day" aria-label="January 2, 2026" tabindex="-1">2</span><span class="flatpickr-day" aria-label="January 3, 2026" tabindex="-1">3</span><span class="flatpickr-day" aria-label="January 4, 2026" tabindex="-1">4</span><span class="flatpickr-day" aria-label="January 5, 2026" tabindex="-1">5</span><span class="flatpickr-day" aria-label="January 6, 2026" tabindex="-1">6</span><span class="flatpickr-day" aria-label="January 7, 2026" tabindex="-1">7</span><span class="flatpickr-day" aria-label="January 8, 2026" tabindex="-1">8</span><span class="flatpickr-day" aria-label="January 9, 2026" tabindex="-1">9</span><span class="flatpickr-day" aria-label="January 10, 2026" tabindex="-1">10</span><span class="flatpickr-day" aria-label="January 11, 2026" tabindex="-1">11</span><span class="flatpickr-day" aria-label="January 12, 2026" tabindex="-1">12</span><span class="flatpickr-day selected" aria-label="January 13, 2026" tabindex="-1">13</span><span class="flatpickr-day" aria-label="January 14, 2026" tabindex="-1">14</span><span class="flatpickr-day" aria-label="January 15, 2026" tabindex="-1">15</span><span class="flatpickr-day today" aria-label="January 16, 2026" aria-current="date" tabindex="-1">16</span><span class="flatpickr-day" aria-label="January 17, 2026" tabindex="-1">17</span><span class="flatpickr-day" aria-label="January 18, 2026" tabindex="-1">18</span><span class="flatpickr-day" aria-label="January 19, 2026" tabindex="-1">19</span><span class="flatpickr-day" aria-label="January 20, 2026" tabindex="-1">20</span><span class="flatpickr-day" aria-label="January 21, 2026" tabindex="-1">21</span><span class="flatpickr-day" aria-label="January 22, 2026" tabindex="-1">22</span><span class="flatpickr-day" aria-label="January 23, 2026" tabindex="-1">23</span><span class="flatpickr-day" aria-label="January 24, 2026" tabindex="-1">24</span><span class="flatpickr-day" aria-label="January 25, 2026" tabindex="-1">25</span><span class="flatpickr-day" aria-label="January 26, 2026" tabindex="-1">26</span><span class="flatpickr-day" aria-label="January 27, 2026" tabindex="-1">27</span><span class="flatpickr-day" aria-label="January 28, 2026" tabindex="-1">28</span><span class="flatpickr-day" aria-label="January 29, 2026" tabindex="-1">29</span><span class="flatpickr-day" aria-label="January 30, 2026" tabindex="-1">30</span><span class="flatpickr-day" aria-label="January 31, 2026" tabindex="-1">31</span><span class="flatpickr-day nextMonthDay" aria-label="February 1, 2026" tabindex="-1">1</span><span class="flatpickr-day nextMonthDay" aria-label="February 2, 2026" tabindex="-1">2</span><span class="flatpickr-day nextMonthDay" aria-label="February 3, 2026" tabindex="-1">3</span><span class="flatpickr-day nextMonthDay" aria-label="February 4, 2026" tabindex="-1">4</span><span class="flatpickr-day nextMonthDay" aria-label="February 5, 2026" tabindex="-1">5</span><span class="flatpickr-day nextMonthDay" aria-label="February 6, 2026" tabindex="-1">6</span><span class="flatpickr-day nextMonthDay" aria-label="February 7, 2026" tabindex="-1">7</span></div></div>
+            </div>
+        </div><div class="flatpickr-time" tabindex="-1"><div class="numInputWrapper"><input class="numInput flatpickr-hour" type="number" aria-label="Hour" tabindex="-1" step="1" min="1" max="12" maxlength="2" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-time-separator">:</span><div class="numInputWrapper"><input class="numInput flatpickr-minute" type="number" aria-label="Minute" tabindex="-1" step="5" min="0" max="59" maxlength="2" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-am-pm" title="Click to toggle" tabindex="-1">PM</span></div>
+    </div><div class="flatpickr-calendar hasTime animate" tabindex="-1">
+        <div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path></svg></span><div class="flatpickr-month"><div class="flatpickr-current-month"><select class="flatpickr-monthDropdown-months" aria-label="Month" tabindex="-1"><option class="flatpickr-monthDropdown-month" value="0" tabindex="-1">January</option><option class="flatpickr-monthDropdown-month" value="1" tabindex="-1">February</option><option class="flatpickr-monthDropdown-month" value="2" tabindex="-1">March</option><option class="flatpickr-monthDropdown-month" value="3" tabindex="-1">April</option><option class="flatpickr-monthDropdown-month" value="4" tabindex="-1">May</option><option class="flatpickr-monthDropdown-month" value="5" tabindex="-1">June</option><option class="flatpickr-monthDropdown-month" value="6" tabindex="-1">July</option><option class="flatpickr-monthDropdown-month" value="7" tabindex="-1">August</option><option class="flatpickr-monthDropdown-month" value="8" tabindex="-1">September</option><option class="flatpickr-monthDropdown-month" value="9" tabindex="-1">October</option><option class="flatpickr-monthDropdown-month" value="10" tabindex="-1">November</option><option class="flatpickr-monthDropdown-month" value="11" tabindex="-1">December</option></select><div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1" aria-label="Year" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path></svg></span></div><div class="flatpickr-innerContainer">
+            <div class="flatpickr-rContainer">
+                <div class="flatpickr-weekdays">
+                    <div class="flatpickr-weekdaycontainer">
+                        <span class="flatpickr-weekday">
+                            Sun
+                        </span><span class="flatpickr-weekday">Mon</span><span class="flatpickr-weekday">Tue</span><span class="flatpickr-weekday">Wed</span><span class="flatpickr-weekday">Thu</span><span class="flatpickr-weekday">Fri</span><span class="flatpickr-weekday">
+                            Sat
+                        </span>
+                    </div>
+                </div><div class="flatpickr-days" tabindex="-1"><div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="December 28, 2025" tabindex="-1">28</span><span class="flatpickr-day prevMonthDay" aria-label="December 29, 2025" tabindex="-1">29</span><span class="flatpickr-day prevMonthDay" aria-label="December 30, 2025" tabindex="-1">30</span><span class="flatpickr-day prevMonthDay" aria-label="December 31, 2025" tabindex="-1">31</span><span class="flatpickr-day" aria-label="January 1, 2026" tabindex="-1">1</span><span class="flatpickr-day" aria-label="January 2, 2026" tabindex="-1">2</span><span class="flatpickr-day" aria-label="January 3, 2026" tabindex="-1">3</span><span class="flatpickr-day" aria-label="January 4, 2026" tabindex="-1">4</span><span class="flatpickr-day" aria-label="January 5, 2026" tabindex="-1">5</span><span class="flatpickr-day" aria-label="January 6, 2026" tabindex="-1">6</span><span class="flatpickr-day" aria-label="January 7, 2026" tabindex="-1">7</span><span class="flatpickr-day" aria-label="January 8, 2026" tabindex="-1">8</span><span class="flatpickr-day" aria-label="January 9, 2026" tabindex="-1">9</span><span class="flatpickr-day" aria-label="January 10, 2026" tabindex="-1">10</span><span class="flatpickr-day" aria-label="January 11, 2026" tabindex="-1">11</span><span class="flatpickr-day" aria-label="January 12, 2026" tabindex="-1">12</span><span class="flatpickr-day" aria-label="January 13, 2026" tabindex="-1">13</span><span class="flatpickr-day" aria-label="January 14, 2026" tabindex="-1">14</span><span class="flatpickr-day" aria-label="January 15, 2026" tabindex="-1">15</span><span class="flatpickr-day today selected" aria-label="January 16, 2026" aria-current="date" tabindex="-1">16</span><span class="flatpickr-day" aria-label="January 17, 2026" tabindex="-1">17</span><span class="flatpickr-day" aria-label="January 18, 2026" tabindex="-1">18</span><span class="flatpickr-day" aria-label="January 19, 2026" tabindex="-1">19</span><span class="flatpickr-day" aria-label="January 20, 2026" tabindex="-1">20</span><span class="flatpickr-day" aria-label="January 21, 2026" tabindex="-1">21</span><span class="flatpickr-day" aria-label="January 22, 2026" tabindex="-1">22</span><span class="flatpickr-day" aria-label="January 23, 2026" tabindex="-1">23</span><span class="flatpickr-day" aria-label="January 24, 2026" tabindex="-1">24</span><span class="flatpickr-day" aria-label="January 25, 2026" tabindex="-1">25</span><span class="flatpickr-day" aria-label="January 26, 2026" tabindex="-1">26</span><span class="flatpickr-day" aria-label="January 27, 2026" tabindex="-1">27</span><span class="flatpickr-day" aria-label="January 28, 2026" tabindex="-1">28</span><span class="flatpickr-day" aria-label="January 29, 2026" tabindex="-1">29</span><span class="flatpickr-day" aria-label="January 30, 2026" tabindex="-1">30</span><span class="flatpickr-day" aria-label="January 31, 2026" tabindex="-1">31</span><span class="flatpickr-day nextMonthDay" aria-label="February 1, 2026" tabindex="-1">1</span><span class="flatpickr-day nextMonthDay" aria-label="February 2, 2026" tabindex="-1">2</span><span class="flatpickr-day nextMonthDay" aria-label="February 3, 2026" tabindex="-1">3</span><span class="flatpickr-day nextMonthDay" aria-label="February 4, 2026" tabindex="-1">4</span><span class="flatpickr-day nextMonthDay" aria-label="February 5, 2026" tabindex="-1">5</span><span class="flatpickr-day nextMonthDay" aria-label="February 6, 2026" tabindex="-1">6</span><span class="flatpickr-day nextMonthDay" aria-label="February 7, 2026" tabindex="-1">7</span></div></div>
+            </div>
+        </div><div class="flatpickr-time" tabindex="-1"><div class="numInputWrapper"><input class="numInput flatpickr-hour" type="number" aria-label="Hour" tabindex="-1" step="1" min="1" max="12" maxlength="2" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-time-separator">:</span><div class="numInputWrapper"><input class="numInput flatpickr-minute" type="number" aria-label="Minute" tabindex="-1" step="5" min="0" max="59" maxlength="2" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-am-pm" title="Click to toggle" tabindex="-1">AM</span></div>
+    </div>
+    <script src="/assets/system/webSubmit.js?v=eFEfo-50WPlNayaVINsjAXZzkyt0o6btinH_ugRUSVo"></script>
+
+
+
+    <script>
+
+        $(document).ready(function () {
+
+            var div_form1 = $('#div_form1');
+            var div_form2 = $('#div_form2');
+
+            $('.app_form').on('click', '.close-form', function () {
+                div_form1.showForm();
+            });
+
+
+            div_form1.on('click', '#btn_show', function () {
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditTxn/List",
+                    method: "GET",
+                    data: $('#form1').serialize(),
+                    displayID: "form1_data",
+                    callback: function () {
+
+                    }
+                });
+            });
+
+            div_form1.on('click', '.lnk_view', function () {
+
+                var enception_id = $(this).attr('data-InceptionId');
+                var gantry = $(this).attr('data-gantry');
+
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditTxn/ViewRecord",
+                    method: "GET",
+                    data: { "inceptionId": enception_id, "gantry": gantry },
+                    displayID: "form2_data",
+                    showForm: div_form2,
+                    callback: function (haserr, responseText) {
+                    }
+                });
+            });
+
+            div_form2.on('click', '#btn_update', function () {
+
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditTxn/AuditANPRTxn",
+                    method: "POST",
+                    data: $('#form1, #form2').serialize(),
+                    displayID: "form1_data",
+                    errDisplayID: "form2_data",
+                    showForm: div_form1,
+                    successMsg: "Txn audit updated Successfully",
+                    callback: function () { }
+                });
+            });
+
+        });
+
+
+
+    </script>
+
+
+    <!-- Visual Studio Browser Link -->
+    <script type="text/javascript" src="/_vs/browserLink" async="async" id="__browserLink_initializationData" data-requestid="8e33ae04ad5d4f2c92918b5f070888e0" data-requestmappingfromserver="false" data-connecturl="http://localhost:36193/48e585f37eb4410e994955daefed61e9/browserLink"></script>
+    <!-- End Browser Link -->
+    <script src="/_framework/aspnetcore-browser-refresh.js"></script>
+
+    <svg id="SvgjsSvg1001" width="2" height="0" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.dev" style="overflow: hidden; top: -100%; left: -100%; position: absolute; opacity: 0;"><defs id="SvgjsDefs1002"></defs><polyline id="SvgjsPolyline1003" points="0,0"></polyline><path id="SvgjsPath1004" d="M0 0 "></path></svg><div class="flatpickr-calendar hasTime animate" tabindex="-1">
+        <div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path></svg></span><div class="flatpickr-month"><div class="flatpickr-current-month"><select class="flatpickr-monthDropdown-months" aria-label="Month" tabindex="-1"><option class="flatpickr-monthDropdown-month" value="0" tabindex="-1">January</option><option class="flatpickr-monthDropdown-month" value="1" tabindex="-1">February</option><option class="flatpickr-monthDropdown-month" value="2" tabindex="-1">March</option><option class="flatpickr-monthDropdown-month" value="3" tabindex="-1">April</option><option class="flatpickr-monthDropdown-month" value="4" tabindex="-1">May</option><option class="flatpickr-monthDropdown-month" value="5" tabindex="-1">June</option><option class="flatpickr-monthDropdown-month" value="6" tabindex="-1">July</option><option class="flatpickr-monthDropdown-month" value="7" tabindex="-1">August</option><option class="flatpickr-monthDropdown-month" value="8" tabindex="-1">September</option><option class="flatpickr-monthDropdown-month" value="9" tabindex="-1">October</option><option class="flatpickr-monthDropdown-month" value="10" tabindex="-1">November</option><option class="flatpickr-monthDropdown-month" value="11" tabindex="-1">December</option></select><div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1" aria-label="Year" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path></svg></span></div><div class="flatpickr-innerContainer">
+            <div class="flatpickr-rContainer">
+                <div class="flatpickr-weekdays">
+                    <div class="flatpickr-weekdaycontainer">
+                        <span class="flatpickr-weekday">
+                            Sun
+                        </span><span class="flatpickr-weekday">Mon</span><span class="flatpickr-weekday">Tue</span><span class="flatpickr-weekday">Wed</span><span class="flatpickr-weekday">Thu</span><span class="flatpickr-weekday">Fri</span><span class="flatpickr-weekday">
+                            Sat
+                        </span>
+                    </div>
+                </div><div class="flatpickr-days" tabindex="-1"><div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="December 28, 2025" tabindex="-1">28</span><span class="flatpickr-day prevMonthDay" aria-label="December 29, 2025" tabindex="-1">29</span><span class="flatpickr-day prevMonthDay" aria-label="December 30, 2025" tabindex="-1">30</span><span class="flatpickr-day prevMonthDay" aria-label="December 31, 2025" tabindex="-1">31</span><span class="flatpickr-day" aria-label="January 1, 2026" tabindex="-1">1</span><span class="flatpickr-day" aria-label="January 2, 2026" tabindex="-1">2</span><span class="flatpickr-day" aria-label="January 3, 2026" tabindex="-1">3</span><span class="flatpickr-day" aria-label="January 4, 2026" tabindex="-1">4</span><span class="flatpickr-day" aria-label="January 5, 2026" tabindex="-1">5</span><span class="flatpickr-day" aria-label="January 6, 2026" tabindex="-1">6</span><span class="flatpickr-day" aria-label="January 7, 2026" tabindex="-1">7</span><span class="flatpickr-day" aria-label="January 8, 2026" tabindex="-1">8</span><span class="flatpickr-day" aria-label="January 9, 2026" tabindex="-1">9</span><span class="flatpickr-day" aria-label="January 10, 2026" tabindex="-1">10</span><span class="flatpickr-day" aria-label="January 11, 2026" tabindex="-1">11</span><span class="flatpickr-day" aria-label="January 12, 2026" tabindex="-1">12</span><span class="flatpickr-day selected" aria-label="January 13, 2026" tabindex="-1">13</span><span class="flatpickr-day" aria-label="January 14, 2026" tabindex="-1">14</span><span class="flatpickr-day" aria-label="January 15, 2026" tabindex="-1">15</span><span class="flatpickr-day today" aria-label="January 16, 2026" aria-current="date" tabindex="-1">16</span><span class="flatpickr-day" aria-label="January 17, 2026" tabindex="-1">17</span><span class="flatpickr-day" aria-label="January 18, 2026" tabindex="-1">18</span><span class="flatpickr-day" aria-label="January 19, 2026" tabindex="-1">19</span><span class="flatpickr-day" aria-label="January 20, 2026" tabindex="-1">20</span><span class="flatpickr-day" aria-label="January 21, 2026" tabindex="-1">21</span><span class="flatpickr-day" aria-label="January 22, 2026" tabindex="-1">22</span><span class="flatpickr-day" aria-label="January 23, 2026" tabindex="-1">23</span><span class="flatpickr-day" aria-label="January 24, 2026" tabindex="-1">24</span><span class="flatpickr-day" aria-label="January 25, 2026" tabindex="-1">25</span><span class="flatpickr-day" aria-label="January 26, 2026" tabindex="-1">26</span><span class="flatpickr-day" aria-label="January 27, 2026" tabindex="-1">27</span><span class="flatpickr-day" aria-label="January 28, 2026" tabindex="-1">28</span><span class="flatpickr-day" aria-label="January 29, 2026" tabindex="-1">29</span><span class="flatpickr-day" aria-label="January 30, 2026" tabindex="-1">30</span><span class="flatpickr-day" aria-label="January 31, 2026" tabindex="-1">31</span><span class="flatpickr-day nextMonthDay" aria-label="February 1, 2026" tabindex="-1">1</span><span class="flatpickr-day nextMonthDay" aria-label="February 2, 2026" tabindex="-1">2</span><span class="flatpickr-day nextMonthDay" aria-label="February 3, 2026" tabindex="-1">3</span><span class="flatpickr-day nextMonthDay" aria-label="February 4, 2026" tabindex="-1">4</span><span class="flatpickr-day nextMonthDay" aria-label="February 5, 2026" tabindex="-1">5</span><span class="flatpickr-day nextMonthDay" aria-label="February 6, 2026" tabindex="-1">6</span><span class="flatpickr-day nextMonthDay" aria-label="February 7, 2026" tabindex="-1">7</span></div></div>
+            </div>
+        </div><div class="flatpickr-time" tabindex="-1"><div class="numInputWrapper"><input class="numInput flatpickr-hour" type="number" aria-label="Hour" tabindex="-1" step="1" min="1" max="12" maxlength="2" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-time-separator">:</span><div class="numInputWrapper"><input class="numInput flatpickr-minute" type="number" aria-label="Minute" tabindex="-1" step="5" min="0" max="59" maxlength="2" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-am-pm" title="Click to toggle" tabindex="-1">PM</span></div>
+    </div><div class="flatpickr-calendar hasTime animate" tabindex="-1">
+        <div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path></svg></span><div class="flatpickr-month"><div class="flatpickr-current-month"><select class="flatpickr-monthDropdown-months" aria-label="Month" tabindex="-1"><option class="flatpickr-monthDropdown-month" value="0" tabindex="-1">January</option><option class="flatpickr-monthDropdown-month" value="1" tabindex="-1">February</option><option class="flatpickr-monthDropdown-month" value="2" tabindex="-1">March</option><option class="flatpickr-monthDropdown-month" value="3" tabindex="-1">April</option><option class="flatpickr-monthDropdown-month" value="4" tabindex="-1">May</option><option class="flatpickr-monthDropdown-month" value="5" tabindex="-1">June</option><option class="flatpickr-monthDropdown-month" value="6" tabindex="-1">July</option><option class="flatpickr-monthDropdown-month" value="7" tabindex="-1">August</option><option class="flatpickr-monthDropdown-month" value="8" tabindex="-1">September</option><option class="flatpickr-monthDropdown-month" value="9" tabindex="-1">October</option><option class="flatpickr-monthDropdown-month" value="10" tabindex="-1">November</option><option class="flatpickr-monthDropdown-month" value="11" tabindex="-1">December</option></select><div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1" aria-label="Year" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path></svg></span></div><div class="flatpickr-innerContainer">
+            <div class="flatpickr-rContainer">
+                <div class="flatpickr-weekdays">
+                    <div class="flatpickr-weekdaycontainer">
+                        <span class="flatpickr-weekday">
+                            Sun
+                        </span><span class="flatpickr-weekday">Mon</span><span class="flatpickr-weekday">Tue</span><span class="flatpickr-weekday">Wed</span><span class="flatpickr-weekday">Thu</span><span class="flatpickr-weekday">Fri</span><span class="flatpickr-weekday">
+                            Sat
+                        </span>
+                    </div>
+                </div><div class="flatpickr-days" tabindex="-1"><div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="December 28, 2025" tabindex="-1">28</span><span class="flatpickr-day prevMonthDay" aria-label="December 29, 2025" tabindex="-1">29</span><span class="flatpickr-day prevMonthDay" aria-label="December 30, 2025" tabindex="-1">30</span><span class="flatpickr-day prevMonthDay" aria-label="December 31, 2025" tabindex="-1">31</span><span class="flatpickr-day" aria-label="January 1, 2026" tabindex="-1">1</span><span class="flatpickr-day" aria-label="January 2, 2026" tabindex="-1">2</span><span class="flatpickr-day" aria-label="January 3, 2026" tabindex="-1">3</span><span class="flatpickr-day" aria-label="January 4, 2026" tabindex="-1">4</span><span class="flatpickr-day" aria-label="January 5, 2026" tabindex="-1">5</span><span class="flatpickr-day" aria-label="January 6, 2026" tabindex="-1">6</span><span class="flatpickr-day" aria-label="January 7, 2026" tabindex="-1">7</span><span class="flatpickr-day" aria-label="January 8, 2026" tabindex="-1">8</span><span class="flatpickr-day" aria-label="January 9, 2026" tabindex="-1">9</span><span class="flatpickr-day" aria-label="January 10, 2026" tabindex="-1">10</span><span class="flatpickr-day" aria-label="January 11, 2026" tabindex="-1">11</span><span class="flatpickr-day" aria-label="January 12, 2026" tabindex="-1">12</span><span class="flatpickr-day" aria-label="January 13, 2026" tabindex="-1">13</span><span class="flatpickr-day" aria-label="January 14, 2026" tabindex="-1">14</span><span class="flatpickr-day" aria-label="January 15, 2026" tabindex="-1">15</span><span class="flatpickr-day today selected" aria-label="January 16, 2026" aria-current="date" tabindex="-1">16</span><span class="flatpickr-day" aria-label="January 17, 2026" tabindex="-1">17</span><span class="flatpickr-day" aria-label="January 18, 2026" tabindex="-1">18</span><span class="flatpickr-day" aria-label="January 19, 2026" tabindex="-1">19</span><span class="flatpickr-day" aria-label="January 20, 2026" tabindex="-1">20</span><span class="flatpickr-day" aria-label="January 21, 2026" tabindex="-1">21</span><span class="flatpickr-day" aria-label="January 22, 2026" tabindex="-1">22</span><span class="flatpickr-day" aria-label="January 23, 2026" tabindex="-1">23</span><span class="flatpickr-day" aria-label="January 24, 2026" tabindex="-1">24</span><span class="flatpickr-day" aria-label="January 25, 2026" tabindex="-1">25</span><span class="flatpickr-day" aria-label="January 26, 2026" tabindex="-1">26</span><span class="flatpickr-day" aria-label="January 27, 2026" tabindex="-1">27</span><span class="flatpickr-day" aria-label="January 28, 2026" tabindex="-1">28</span><span class="flatpickr-day" aria-label="January 29, 2026" tabindex="-1">29</span><span class="flatpickr-day" aria-label="January 30, 2026" tabindex="-1">30</span><span class="flatpickr-day" aria-label="January 31, 2026" tabindex="-1">31</span><span class="flatpickr-day nextMonthDay" aria-label="February 1, 2026" tabindex="-1">1</span><span class="flatpickr-day nextMonthDay" aria-label="February 2, 2026" tabindex="-1">2</span><span class="flatpickr-day nextMonthDay" aria-label="February 3, 2026" tabindex="-1">3</span><span class="flatpickr-day nextMonthDay" aria-label="February 4, 2026" tabindex="-1">4</span><span class="flatpickr-day nextMonthDay" aria-label="February 5, 2026" tabindex="-1">5</span><span class="flatpickr-day nextMonthDay" aria-label="February 6, 2026" tabindex="-1">6</span><span class="flatpickr-day nextMonthDay" aria-label="February 7, 2026" tabindex="-1">7</span></div></div>
+            </div>
+        </div><div class="flatpickr-time" tabindex="-1"><div class="numInputWrapper"><input class="numInput flatpickr-hour" type="number" aria-label="Hour" tabindex="-1" step="1" min="1" max="12" maxlength="2" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-time-separator">:</span><div class="numInputWrapper"><input class="numInput flatpickr-minute" type="number" aria-label="Minute" tabindex="-1" step="5" min="0" max="59" maxlength="2" list="autocompleteOff" autocomplete="off"><span class="arrowUp"></span><span class="arrowDown"></span></div><span class="flatpickr-am-pm" title="Click to toggle" tabindex="-1">AM</span></div>
+    </div>
+</body>
+</html>

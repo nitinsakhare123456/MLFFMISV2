@@ -1,0 +1,39 @@
+﻿@{
+    ViewBag.PageTitle = "Reports -> Consolidated Summary";
+}
+<div class="row ">
+    <div class="col-md-6">
+        <a id="toggleBtn" style="float:right;">
+            <img src="~/assets/images/pause.png" alt="Pause" id="img_pause" />
+            <img src="~/assets/images/play.png" alt="Pause" id="img_play" class="hide" />
+            </a>
+        <div style="clear:both;"></div>
+        <div class="row app_form" id="div_form1">
+            <div class="col-md-12">
+                <div class="card-body mt-0 pt-0" id="form1_data">
+                    <partial name="PartialViews/_ConsolidatedSummary" />
+                </div>
+            </div>
+        </div>
+    </div>
+    @section PageJS {
+
+        <script>
+            $(document).ready(function () {
+                var div_form1 = $('#div_form1');
+
+                function load_data() {
+                    $.fn.webSubmit({
+                        action: "/Reports/Rcpt/ConsolidatedSummary",
+                        method: "GET",
+                        displayID: "form1_data",
+                        callback: function () {
+                        }
+                    });
+                }
+
+                load_data();
+            });
+
+        </script>
+    }

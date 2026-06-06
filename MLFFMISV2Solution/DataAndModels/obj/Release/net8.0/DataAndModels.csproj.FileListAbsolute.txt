@@ -1,0 +1,13 @@
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\bin\Release\net8.0\DataAndModels.deps.json
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\bin\Release\net8.0\DataAndModels.dll
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\bin\Release\net8.0\DataAndModels.pdb
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\obj\Release\net8.0\DataAndModels.csproj.AssemblyReference.cache
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\obj\Release\net8.0\DataAndModels.GeneratedMSBuildEditorConfig.editorconfig
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\obj\Release\net8.0\DataAndModels.AssemblyInfoInputs.cache
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\obj\Release\net8.0\DataAndModels.AssemblyInfo.cs
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\obj\Release\net8.0\DataAndModels.csproj.CoreCompileInputs.cache
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\obj\Release\net8.0\DataAndModels.sourcelink.json
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\obj\Release\net8.0\DataAndModels.dll
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\obj\Release\net8.0\refint\DataAndModels.dll
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\obj\Release\net8.0\DataAndModels.pdb
+E:\InProgress\Wellborn\_2026\MLFF\MLFFMISV2Solution\DataAndModels\obj\Release\net8.0\ref\DataAndModels.dll

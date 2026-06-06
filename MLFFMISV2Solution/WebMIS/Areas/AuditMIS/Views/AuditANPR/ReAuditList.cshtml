@@ -1,0 +1,220 @@
+﻿@{
+    ViewBag.PageTitle = "Audit MIS-> ANPR -> 2nd Level Audit";
+    if (ViewBag.Info_UserType == "Admin")
+        Layout = "_Layout";
+    else if (ViewBag.Info_UserType == "Auditor")
+        Layout = "_LayoutAuditor";
+}
+
+
+
+
+<div class="row app_form" id="div_form1">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body mt-0 pt-0" id="form1_data">
+                <partial name="PartialViews/_ReAuditList" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section PageJS {
+
+    <script>
+        $(document).ready(function () {
+            var div_form1 = $('#div_form1');
+
+            function showData() {
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/ReAuditList",
+                    method: "GET",
+                    data: $('#form1').serialize(),
+                    displayID: "form1_data",
+                    callback: function () {
+                    }
+                });
+            }
+            div_form1.on('click', '#btn_show', showData);
+            //-- mark as Plate Tempered
+            // div_form1.on('click', "a[id^='markpt_']", function () {
+            //     var ids = $(this).attr('id').replace('markpt_', '');
+
+            //     $.fn.webSubmit({
+            //         action: "/AuditMIS/AuditANPR/ReAuditANPR_MarkPT",
+            //         method: "POST",
+            //         data: {
+            //             "Data_Ids": ids + ';'
+            //         },
+            //         successMsg: "Record updated successfully",
+            //         callback: function () {
+
+            //             $('#undopt_' + ids).removeClass('hide');
+            //             $('#markpt_' + ids).addClass('hide');
+            //         }
+            //     });
+            // });
+            //--Undo mark as Plate Tempered
+            // div_form1.on('click', "a[id^='undopt_']", function () {
+            //     var ids = $(this).attr('id').replace('undopt_', '');
+            //     $.fn.webSubmit({
+            //         action: "/AuditMIS/AuditANPR/ReAuditANPR_UndoMarkPT",
+            //         method: "POST",
+            //         data: {
+            //             "Data_Ids": ids + ';'
+            //         },
+            //         successMsg: "Record updated successfully",
+            //         callback: function () {
+            //             $('#undopt_' + ids).addClass('hide');
+            //             $('#markpt_' + ids).removeClass('hide');
+            //         }
+            //     });
+            // });
+            //-- fake
+            div_form1.on('click', "a[id^='fake_']", function () {
+                if (!confirm("Are you sure to mark it as FAKE ?")) return;
+
+                var ids = $(this).attr('id').replace('fake_', '') + ';';
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/ReAuditANPR_MakeFake",
+                    method: "POST",
+                    data: {
+                        "Data_Ids": ids
+                    },
+                    successMsg: "Record updated successfully",
+                    callback: function () {
+                        showData();
+                    }
+                });
+            });
+
+            //--- update
+            div_form1.on('click', "a[id^='update_']", function () {
+                var id = $(this).attr('id').replace('update_', '');
+                var vrn = $('#txt_vrn_' + id).val();
+                var cls = $('#ddl_cls_' + id).val();
+                var axl = $('#txt_axl_' + id).val();
+
+                var err = '';
+                if (vrn.length < 5)
+                    err += 'Valid VRN required,';
+
+                if (err != "") {
+                    $.fn.displayMsg("Error!", "Please review the below error:" + err, "error");
+                    return;
+                }
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/ReAuditANPR_UpdateVRN",
+                    method: "POST",
+                    data: {
+                        "PostInceptionId": id,
+                        "VehNO": vrn,
+                        "CchClass": cls,
+                        "AxleCount": axl
+                    },
+                    successMsg: "Record updated successfully",
+                    callback: function () {
+                        showData();
+                    }
+                });
+            });
+
+
+            //--- show/hide controls
+            div_form1.on('click', "a[id^='edit_']", function () {
+                var id = $(this).attr('id').replace('edit_', '');
+                $(this).addClass('hide');
+                $('#update_' + id).removeClass('hide');
+                $('#cancel_' + id).removeClass('hide');
+                $('#txt_vrn_' + id).removeClass('hide');
+                $('#ddl_cls_' + id).removeClass('hide');
+                // $('#txt_axl_' + id).removeClass('hide');
+                $('#sp_vrn_' + id).addClass('hide');
+                $('#sp_cls_' + id).addClass('hide');
+                // $('#sp_axl_' + id).addClass('hide');
+                $('#txt_vrn_' + id).val($('#sp_vrn_' + id).html());
+                var cls = $('#sp_cls_' + id).html();
+                $('#ddl_cls_' + id + ' option').filter(function () {
+                    return $(this).text() === cls;
+                }).prop("selected", true);
+                $('#txt_vrn_' + id).focus().select();
+            });
+
+            div_form1.on('click', "a[id^='cancel_']", function () {
+                var id = $(this).attr('id').replace('cancel_', '');
+                $('#update_' + id).addClass('hide');
+                $('#cancel_' + id).addClass('hide');
+                $('#txt_vrn_' + id).addClass('hide');
+                $('#ddl_cls_' + id).addClass('hide');
+                // $('#txt_axl_' + id).addClass('hide');
+                $('#sp_vrn_' + id).removeClass('hide');
+                $('#sp_cls_' + id).removeClass('hide');
+                // $('#sp_axl_' + id).removeClass('hide');
+                $('#edit_' + id).removeClass('hide');
+            });
+
+
+
+            //--- Update bulk status
+            function setStatus(status) {
+                var ids = '';
+                $("input[type='checkbox']").each(function () {
+                    if ($(this).prop('checked'))
+                        ids += $(this).attr('id').replace('chk_', '') + ';';
+                });
+                if (ids == '') {
+                    $.fn.displayMsg("Error!", "Please select any record.", "error");
+                    return;
+                }
+                $.fn.webSubmit({
+                    action: "/AuditMIS/AuditANPR/ReAuditANPR_" + status,
+                    method: "POST",
+                    data: {
+                        "Data_Ids": ids
+                    },
+                    successMsg: "Record updated successfully",
+                    callback: function () {
+                        showData();
+                    }
+                });
+            }
+            div_form1.on('click', '#btn_update_ok', function () {
+                setStatus('MakeOK');
+            });
+            div_form1.on('click', '#btn_update_fake', function () {
+                setStatus('MakeFake');
+            });
+            div_form1.on('click', '#btn_update_nontollable', function () {
+                setStatus('MakeNonTollable');
+            });
+
+
+            div_form1.on('click', '#schkall', function () {
+                if ($(this).html() == 'Select All') {
+                    $('.checkbox').prop('checked', 'checked');
+                    $(this).html('Un-Select All');
+                    $('.labelforbox').html(' Un-Select');
+
+                }
+                else {
+                    $(this).html('Select All');
+                    $('.labelforbox').html(' Select');
+                    $('.checkbox').prop('checked', false);
+                }
+            });
+            div_form1.on('change', '.checkbox', function () {
+                var id = $(this).attr('id').replace('chk_', '');
+                if ($('#chk_' + id).prop('checked')) {
+                    $('#lbl_' + id).html(' Un-Select');
+                }
+                else {
+                    $('#lbl_' + id).html(' Select');
+                }
+            });
+        });
+
+    </script>
+}
+

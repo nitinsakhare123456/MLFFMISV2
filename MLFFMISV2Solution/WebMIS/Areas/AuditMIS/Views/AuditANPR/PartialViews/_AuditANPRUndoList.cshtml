@@ -1,0 +1,233 @@
+﻿@using DataAndModels.AppData
+@using DataAndModels.DataModels.AuditAnpr.VM
+@model PostInceptionANPRVM
+
+<div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog custom-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body custom-modal-body text-center">
+                <img id="modalImage" src="" class="img-fluid" />
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<form id="form1" class="mb-4">
+    <input type="hidden" asp-for="IsPostBack" value="true" />
+    <input type="hidden" asp-for="UserKey" value="@Model.UserKey" />
+
+    <!-- ================= DATA SECTION ================= -->
+    <div class="row rounded border">
+        <div class="col-md-12 mb-3 mt-3">
+
+            @if (Model == null || Model.FolderList == null)
+            {
+                @Html.Raw(FormWork.NoRecordFoundUI())
+            }
+            else if (!Model.FolderList.Any())
+            {
+                @Html.Raw(FormWork.NoRecordFoundUI())
+            }
+            else
+            {
+                <div class="row mb-3 align-items-stretch">
+                    @for (int i = 0; i < Model.FolderList.Count; i++)
+                    {
+                        long Id = Model.FolderList[i].PostInceptionId;
+                        <div class="col-md-6 mb-3 pt-1" style="border: solid 1px silver;">
+                            <div class="box">
+
+                                @if (Model.FolderList[i].IsAllowedEdit == "1")
+                                {
+                                    <input type="hidden" asp-for="@Id" />
+                                    <div class="row">
+                                        <div class="col-md-4 hide">
+                                            <input type="checkbox" class="checkbox" id="chk_@Id" />
+                                            <label for="chk_@Id" class="labelforbox" id="lbl_@Id"> Select</label>
+                                        </div>
+                                        <div class="col-md-8 text-end">
+                                            <a href="javascript:void(0);" id="undoaudit_@Id" class="btn btn-primary btn-sm py-0">Undo Audit</a>
+                                            
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <b>VRN :</b>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <span class="text-danger fw-bold" id="sp_vrn_@Id">@Model.FolderList[i].FrontVehNO</span>
+                                            <input type="text" id="txt_vrn_@Id" class="form-control form-control-sm is-invalid hide" value="@Model.FolderList[i].FrontVehNO" />
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <b>Gantry :</b>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <span id="sp_axl_@Id">@Model.FolderList[i].GantryName</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <b>Class :</b>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <span id="sp_cls_@Id">@Model.FolderList[i].CchClass</span>
+                                            <select id="ddl_cls_@Id" class="form-control form-control-sm is-invalid hide" asp-for="@Model.FolderList[i].CchClass" asp-items="Model.CCHClassDropDown">
+                                            </select>
+                                        </div>
+                                    
+                                        <div class="col-md-2">
+                                            <b>Axle :</b>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <span id="sp_axl_@Id">@Model.FolderList[i].AxleCount</span>
+                                            <input type="text" id="txt_axl_@Id" class="form-control form-control-sm is-invalid hide" value="@Model.FolderList[i].AxleCount" />
+                                        </div>
+                                    </div>
+                                }
+                                
+                                else
+                                {
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            &nbsp;
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <b>VRN :</b>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <span class="text-success fw-bold">@Model.FolderList[i].FrontVehNO</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <b>Class :</b>
+                                        </div>
+                                        <div class="col-md-5">
+                                            @Model.FolderList[i].CchClass
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <b>Axle :</b>
+                                        </div>
+                                        <div class="col-md-2">
+                                            @Model.FolderList[i].AxleCount
+                                        </div>
+                                    </div>
+                                }
+
+
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <b>Timestamp :</b>
+                                    </div>
+                                    <div class="col-md-5">
+                                        @Model.FolderList[i].EventDt.ToString("dd-MMM-yyyy HH:mm:ss")
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <b>Lane :</b>
+                                    </div>
+                                    <div class="col-md-2">
+                                        @Model.FolderList[i].LaneId
+                                    </div>
+                                </div>
+                                
+
+                                <div class="row mt-2">
+                                    <div class="col-md-6 text-center" style="margin-top:auto; min-height:70px;">
+                                        @if (!string.IsNullOrEmpty(Model.FolderList[i].FrontCamPlateImg))
+                                        {
+                                            @* <img src="@Url.Action("Get", "Image", new { url = Model.FolderList[i].FrontCamPlateImg, area = "" })" alt="Front Plate" style="max-height: 70px;max-width: 225px;" /> *@
+                                            <a href="javascript:void(0);" class="openImageModal"
+                                               data-img="@Url.Action("Get", "Image", new { url = (Model.FolderList[i].ImgLocation+Model.FolderList[i].FrontCamPlateImg), area = "" })">
+                                                <img src="@Url.Action("Get", "Image", new { url = (Model.FolderList[i].ImgLocation+Model.FolderList[i].FrontCamPlateImg), area = "" })"
+                                                     style="max-height: 70px;max-width: 225px;" alt="Front Image" />
+                                            </a>
+                                        }
+                                    </div>
+                                    <div class="col-md-6 text-center" style="margin-top:auto; min-height:70px;">
+                                        @if (!string.IsNullOrEmpty(Model.FolderList[i].RearCamPlateImg))
+                                        {
+                                            @* <img src="@Url.Action("Get", "Image", new { url = Model.FolderList[i].RearCamPlateImg, area = "" })" alt="Rear Plate" style="max-height: 70px;max-width: 225px;" /> *@
+                                            <a href="javascript:void(0);" class="openImageModal"
+                                               data-img="@Url.Action("Get", "Image", new { url = (Model.FolderList[i].ImgLocation+Model.FolderList[i].RearCamPlateImg), area = "" })">
+                                                <img src="@Url.Action("Get", "Image", new { url = (Model.FolderList[i].ImgLocation+Model.FolderList[i].RearCamPlateImg), area = "" })"
+                                                     style="max-height: 70px;max-width: 225px;" alt="Front Image" />
+                                            </a>
+                                        }
+                                    </div>
+                                    <div class="col-md-6" style="margin-top:auto;">
+                                        @if (!string.IsNullOrEmpty(Model.FolderList[i].FrontCamImg))
+                                        {
+                                            @* <a href="@Url.Action("Get", "Image", new { url = Model.FolderList[i].FrontCamImg, area = "" })" target="_blank">
+                                                <img src="@Url.Action("Get", "Image", new { url = Model.FolderList[i].FrontCamImg, area = "" })"
+                                                     style="width: 100%; height: 100%; object-fit: contain;"
+                                                     alt="Front Image" />
+                                            </a> *@
+                                            <a href="javascript:void(0);" class="openImageModal"
+                                               data-img="@Url.Action("Get", "Image", new { url = (Model.FolderList[i].ImgLocation + Model.FolderList[i].FrontCamImg), area = "" })">
+                                                <img src="@Url.Action("Get", "Image", new { url = (Model.FolderList[i].ImgLocation+Model.FolderList[i].FrontCamImg), area = "" })"
+                                                     style="width: 100%; height: 100%; object-fit: contain;" alt="Front Image" />
+                                            </a>
+                                        }
+                                    </div>
+                                    <div class="col-md-6" style="margin-top:auto;">
+                                        @if (!string.IsNullOrEmpty(Model.FolderList[i].RearCamImg))
+                                        {
+                                            @* <a href="@Url.Action("Get", "Image", new { url = Model.FolderList[i].RearCamImg, area = "" })" target="_blank">
+                                                <img src="@Url.Action("Get", "Image", new { url = Model.FolderList[i].RearCamImg, area = "" })"
+                                                     style="width: 100%; height: 100%; object-fit: contain;"
+                                                     alt="Rear Image" />
+                                            </a> *@
+                                            <a href="javascript:void(0);" class="openImageModal"
+                                               data-img="@Url.Action("Get", "Image", new { url = (Model.FolderList[i].ImgLocation + Model.FolderList[i].RearCamImg), area = "" })">
+                                                <img src="@Url.Action("Get", "Image", new { url = (Model.FolderList[i].ImgLocation+Model.FolderList[i].RearCamImg), area = "" })"
+                                                     style="width: 100%; height: 100%; object-fit: contain;" alt="Rear Image" />
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="row hide">
+                    <div class="col-md-6">
+                        <button id="schkall" type="button" class="btn btn-warning px-4 mr-8">Select All</button>
+                    </div>
+
+                    <div class="col-md-6 justify-content-end d-flex gap-2">
+                        <button id="btn_update_ok" type="button" class="btn btn-primary px-4 mr-8">
+                            Mark As OK
+                        </button>
+                        &nbsp;
+                        <button id="btn_update_fake" type="button" class="btn btn-danger px-4">
+                            Mark As FAKE
+                        </button>
+                        &nbsp;
+                        <button id="btn_update_nontollable" type="button" class="btn btn-warning px-4">
+                            Mark As Non Tollable
+                        </button>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+    <!-- ================= DATA SECTION END ================= -->
+</form>
